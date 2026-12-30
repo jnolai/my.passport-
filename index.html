@@ -7,59 +7,116 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0a194f;
-      --slate-card: #4b657b;
-      --accent: #4f93e6;
-      --paper-bg: #eef2f6;
-      --ink: #10203a;
+      --bg-grey: #D8D8D6;
+      --bg-panel: #E2E2E0;
+      --ink-black: #0B0B0B;
+      --ink-mid: #6E6E6C;
+      --ink-light: #A4A4A2;
+      --line: #BCBCBA;
+      --amber: #E87E04;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--paper-bg);
-      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-grey);
+      color: var(--ink-black);
+      border-left: 8px solid var(--amber);
+      border-right: 8px solid var(--amber);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        border-left-width: 4px;
+        border-right-width: 4px;
+      }
+    }
+
+    .display-num {
+      font-family: 'Syne', 'Space Grotesk', sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      height: 5px;
-      background: #cbd5e1;
-      border-radius: 2px;
+      height: 3px;
+      background: #A8A8A5;
+      border-radius: 0px;
       outline: none;
+      transition: background 0.15s ease;
+    }
+    input[type="range"]:hover {
+      background: var(--ink-black);
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 3px;
-      background: var(--navy);
+      width: 14px;
+      height: 18px;
+      border-radius: 0px;
+      background: var(--ink-black);
       cursor: pointer;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(10, 25, 79, 0.35);
+      border: 2px solid var(--white);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--amber);
+      transform: scale(1.1);
     }
 
     .drop-active {
-      border-color: var(--accent) !important;
-      background-color: #e8f1fc !important;
+      border-color: var(--amber) !important;
+      background-color: #EFEFED !important;
     }
 
     .editor-stage {
       touch-action: none;
       user-select: none;
-      background: #dce3ec;
-      border: 1px solid #c5d0de;
+      background: #CCCCC9;
+      border: 1px solid var(--line);
+    }
+
+    .seg-btn {
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn.active {
+      background-color: var(--ink-black);
+      color: var(--white);
+    }
+    .seg-btn:not(.active) {
+      background-color: var(--white);
+      color: var(--ink-black);
+    }
+    .seg-btn:not(.active):hover {
+      background-color: #ECECEA;
+    }
+
+    .kpi-band {
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .kpi-band:hover {
+      background-color: #EFEFED;
     }
 
     #printArea { display: none; }
 
     @media print {
       @page { margin: 0; }
-      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+      }
       .no-print { display: none !important; }
       #printArea {
         display: flex !important;
@@ -84,14 +141,14 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- DevTools Guard Overlay -->
-  <div id="guardOverlay" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#0a194f] text-white p-6 text-center no-print">
-    <div class="max-w-md rounded-xl border border-white/20 bg-white/10 p-6">
-      <div class="text-xs uppercase tracking-widest text-[#4f93e6] font-bold mb-2">Perlindungan Aktif</div>
-      <h2 class="text-lg font-extrabold mb-2">Akses Kod Sumber Dihadkan</h2>
-      <p class="text-xs text-blue-100 leading-relaxed mb-4">
+  <div id="guardOverlay" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#0B0B0B] text-white p-6 text-center no-print">
+    <div class="max-w-md border border-[#E87E04] bg-[#161616] p-6">
+      <div class="text-[11px] uppercase tracking-[0.2em] text-[#E87E04] font-bold mb-2">Perlindungan Aktif</div>
+      <h2 class="text-lg font-bold mb-2">Akses Kod Sumber Dihadkan</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed mb-4">
         Tutup panel pembangun (DevTools) untuk meneruskan penggunaan Portal Foto Pasport.
       </p>
-      <button type="button" onclick="location.reload()" class="px-4 py-2 rounded-lg bg-white text-[#0a194f] text-xs font-bold cursor-pointer">
+      <button type="button" onclick="location.reload()" class="px-5 py-2.5 bg-white text-[#0B0B0B] hover:bg-[#E87E04] hover:text-white text-xs font-bold uppercase tracking-wider transition cursor-pointer">
         Muat Semula Halaman
       </button>
     </div>
@@ -99,33 +156,50 @@
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden no-print">
-    <div id="toastContent" class="flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-xl text-sm font-semibold bg-[#0a194f] text-white border border-white/15">
+    <div id="toastContent" class="flex items-center gap-2.5 px-4 py-3 text-sm font-semibold bg-[#0B0B0B] text-white border-l-4 border-[#E87E04] shadow-xl">
       <span id="toastIcon"></span>
       <span id="toastMessage"></span>
     </div>
   </div>
 
-  <!-- Topbar -->
-  <header class="bg-[#0a194f] text-white sticky top-0 z-30 border-b border-[#1b317a] no-print">
+  <!-- Topbar (Template Minimalist Header) -->
+  <header class="bg-[#D8D8D6] border-b border-[#BCBCBA] sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-[#4f93e6] text-white flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        <!-- Minimalist geometric mark inspired by template -->
+        <div class="w-9 h-9 bg-[#0B0B0B] text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h10M4 18h16M18 10l2 2-2 2" />
           </svg>
         </div>
         <div class="leading-tight">
-          <div class="text-sm sm:text-base font-extrabold tracking-tight">Portal Foto Pasport</div>
-          <div class="text-[11px] text-blue-200 hidden sm:block">Susun Atur Cetak Rasmi • A4 & 4R (300 DPI)</div>
+          <div class="text-sm sm:text-base font-bold tracking-tight text-[#0B0B0B]">Portal Foto Pasport</div>
+          <div class="text-[11px] text-[#6E6E6C] hidden sm:block">Studio Cetak Rasmi • Malaysia & Global</div>
         </div>
       </div>
 
-      <button type="button" onclick="openUploadDialog()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-[#0a194f] hover:bg-blue-50 text-xs sm:text-sm font-bold transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-        </svg>
-        <span>Muat Naik Foto</span>
-      </button>
+      <!-- Center 4-dot motif -->
+      <div class="hidden md:grid grid-cols-2 gap-1" aria-hidden="true">
+        <span class="w-1.5 h-1.5 bg-[#0B0B0B]"></span>
+        <span class="w-1.5 h-1.5 bg-[#0B0B0B]"></span>
+        <span class="w-1.5 h-1.5 bg-[#0B0B0B]"></span>
+        <span class="w-1.5 h-1.5 bg-[#E87E04]"></span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Interactive Paper Toggle Switch (like 12h / 24h) -->
+        <div class="inline-flex border border-[#0B0B0B]" role="group" aria-label="Pilih Saiz Kertas">
+          <button type="button" id="topPaperA4" onclick="setPaperQuick('A4')" class="seg-btn active px-3 py-1.5 text-xs font-bold cursor-pointer">A4</button>
+          <button type="button" id="topPaper4R" onclick="setPaperQuick('4R')" class="seg-btn px-3 py-1.5 text-xs font-bold cursor-pointer">4R</button>
+        </div>
+
+        <button type="button" onclick="openUploadDialog()" class="inline-flex items-center gap-2 px-3.5 py-2 bg-[#0B0B0B] text-white hover:bg-[#E87E04] text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 16v3h16v-3M12 14V4m0 0L8 8m4-4l4 4" />
+          </svg>
+          <span class="hidden sm:inline">Muat Naik</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -134,132 +208,146 @@
     <input type="file" id="fileInput" accept="image/*" class="hidden">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN -->
       <div class="lg:col-span-7 flex flex-col gap-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl bg-[#4b657b] text-white p-4 shadow-sm border border-slate-600/30">
-            <div class="text-[11px] uppercase tracking-wider text-slate-200 font-semibold">Format Aktif</div>
-            <div id="stripSize" class="text-base font-extrabold mt-1">35 × 50 mm</div>
-            <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px] text-slate-200">
-              <span>Malaysia Pasport</span><span>↗</span>
+
+        <!-- Stacked Typography KPI Bands (inspired by 02 / 30 / 54 readout) -->
+        <div class="bg-[#E2E2E0] border border-[#BCBCBA] divide-y divide-[#BCBCBA]">
+          <div class="kpi-band px-5 py-3.5 flex items-end justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-[#6E6E6C] font-bold">Format Aktif</div>
+              <div id="stripSize" class="display-num text-3xl sm:text-4xl font-extrabold text-[#A4A4A2] mt-1">35×50</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-widest text-[#6E6E6C] font-bold">mm</div>
+              <div id="stripPresetLabel" class="text-xs font-semibold text-[#0B0B0B]">Malaysia Pasport</div>
             </div>
           </div>
 
-          <div class="rounded-xl bg-[#4f93e6] text-white p-4 shadow-sm border border-blue-500/30">
-            <div class="text-[11px] uppercase tracking-wider text-blue-100 font-semibold">Helaian Cetak</div>
-            <div id="stripPaper" class="text-base font-extrabold mt-1">A4 • 4 Keping</div>
-            <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] text-blue-50">
-              <span>Skala 100%</span><span>↗</span>
+          <div class="kpi-band px-5 py-3.5 flex items-end justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-[#6E6E6C] font-bold">Helaian Cetak</div>
+              <div id="stripPaper" class="display-num text-3xl sm:text-4xl font-extrabold text-[#6E6E6C] mt-1">A4 • 4</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-widest text-[#6E6E6C] font-bold">kpg</div>
+              <div class="text-xs font-semibold text-[#0B0B0B]">Skala 100%</div>
             </div>
           </div>
 
-          <div class="rounded-xl bg-white text-[#0a194f] p-4 shadow-sm border border-slate-200">
-            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Resolusi Eksport</div>
-            <div class="text-base font-extrabold mt-1">300 DPI</div>
-            <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-              <span>PNG / Cetak</span><span>↗</span>
+          <div class="kpi-band px-5 py-3.5 flex items-end justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-[#6E6E6C] font-bold">Resolusi Eksport</div>
+              <div class="display-num text-3xl sm:text-4xl font-extrabold text-[#0B0B0B] mt-1">300 DPI</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-widest text-[#E87E04] font-bold">siap</div>
+              <div class="text-xs font-semibold text-[#0B0B0B]">PNG / Cetak</div>
             </div>
           </div>
         </div>
 
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <!-- Editor Card -->
+        <section class="bg-[#E2E2E0] border border-[#BCBCBA]">
+          <div class="px-5 py-3.5 border-b border-[#BCBCBA] flex flex-wrap items-center justify-between gap-2 bg-[#D8D8D6]">
             <div>
-              <h2 class="text-xs font-extrabold text-[#0a194f] uppercase tracking-wider">Bingkai & Pelarasan Wajah</h2>
-              <p class="text-xs text-slate-500">Seret foto di dalam bingkai untuk menyelaraskan aras mata dan dagu.</p>
+              <h2 class="text-xs font-bold text-[#0B0B0B] uppercase tracking-[0.16em]">Bingkai & Pelarasan Wajah</h2>
+              <p class="text-xs text-[#6E6E6C]">Seret foto di dalam bingkai untuk menyelaraskan aras mata dan dagu.</p>
             </div>
-            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#0a194f] cursor-pointer bg-white px-3 py-1.5 rounded-lg border border-slate-300">
-              <input type="checkbox" id="toggleGuide" checked class="rounded text-[#0a194f]">
-              <span>Garisan Panduan</span>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-[#0B0B0B] cursor-pointer bg-white px-3 py-1.5 border border-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition">
+              <input type="checkbox" id="toggleGuide" checked class="accent-[#E87E04]">
+              <span>Panduan</span>
             </label>
           </div>
 
           <div class="p-5 flex flex-col items-center">
-            <div id="dropZone" class="w-full max-w-md border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50 hover:border-[#4f93e6] transition cursor-pointer">
-              <div class="w-12 h-12 mx-auto rounded-lg bg-[#0a194f] text-white flex items-center justify-center mb-3">
+            <div id="dropZone" class="w-full max-w-md border-2 border-dashed border-[#888886] p-8 text-center bg-[#D8D8D6] hover:border-[#E87E04] transition cursor-pointer">
+              <div class="w-12 h-12 mx-auto bg-[#0B0B0B] text-white flex items-center justify-center mb-3">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  <path stroke-linecap="square" stroke-linejoin="miter" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M4 4h16v16H4z" />
                 </svg>
               </div>
-              <div class="text-sm font-bold text-[#0a194f]">Letak atau pilih gambar di sini</div>
-              <div class="text-xs text-slate-500 mt-1">JPG, PNG, WEBP • Diproses terus di pelayar</div>
-              <button type="button" class="mt-4 px-5 py-2 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white text-xs font-bold uppercase tracking-wide transition">
+              <div class="text-sm font-bold text-[#0B0B0B]">Letak atau pilih gambar di sini</div>
+              <div class="text-xs text-[#6E6E6C] mt-1">JPG, PNG, WEBP • Diproses terus di pelayar</div>
+              <button type="button" class="mt-4 px-5 py-2.5 bg-[#0B0B0B] hover:bg-[#E87E04] text-white text-xs font-bold uppercase tracking-wider transition">
                 Pilih Fail
               </button>
             </div>
 
             <div id="editorContainer" class="hidden w-full flex flex-col items-center">
-              <div class="editor-stage rounded-xl p-4 sm:p-6 flex items-center justify-center w-full overflow-hidden">
-                <div id="canvasFrame" class="relative shadow-lg overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#0a194f]">
+              <div class="editor-stage p-4 sm:p-6 flex items-center justify-center w-full overflow-hidden">
+                <div id="canvasFrame" class="relative shadow-lg overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#0B0B0B]">
                   <canvas id="editorCanvas" class="block w-full h-full"></canvas>
                   <svg id="guideOverlay" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <line x1="0" y1="12" x2="100" y2="12" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
-                    <line x1="50" y1="0" x2="50" y2="100" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="2,2" />
-                    <line x1="0" y1="44" x2="100" y2="44" stroke="#eab308" stroke-width="0.6" stroke-dasharray="2,2" />
-                    <line x1="0" y1="74" x2="100" y2="74" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
-                    <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.8" stroke-dasharray="3,2" />
-                    <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.4" stroke-dasharray="3,2" />
+                    <line x1="0" y1="12" x2="100" y2="12" stroke="#E87E04" stroke-width="0.7" stroke-dasharray="2,2" />
+                    <line x1="50" y1="0" x2="50" y2="100" stroke="#0B0B0B" stroke-width="0.5" stroke-dasharray="2,2" />
+                    <line x1="0" y1="44" x2="100" y2="44" stroke="#E87E04" stroke-width="0.7" stroke-dasharray="2,2" />
+                    <line x1="0" y1="74" x2="100" y2="74" stroke="#E87E04" stroke-width="0.7" stroke-dasharray="2,2" />
+                    <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="0.8" stroke-dasharray="3,2" />
+                    <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(11,11,11,0.55)" stroke-width="0.4" stroke-dasharray="3,2" />
                   </svg>
                 </div>
               </div>
 
-              <div class="w-full mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                <span id="activeSizeBadge" class="font-bold text-[#0a194f] bg-blue-50 px-2.5 py-1 rounded border border-blue-200">
+              <div class="w-full mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6E6C]">
+                <span id="activeSizeBadge" class="font-bold text-[#0B0B0B] bg-white px-2.5 py-1 border border-[#0B0B0B]">
                   Malaysia Pasport: 35 × 50 mm
                 </span>
                 <div class="flex items-center gap-3">
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-red-500 inline-block"></span> Kepala & Dagu</span>
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-yellow-500 inline-block"></span> Aras Mata</span>
+                  <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B0B0B]"><span class="w-3 h-0.5 bg-[#E87E04] inline-block"></span> Kepala / Mata / Dagu</span>
+                  <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B0B0B]"><span class="w-3 h-0.5 bg-[#0B0B0B] inline-block"></span> Tengah</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="px-5 py-4 bg-slate-50 border-t border-slate-200">
+          <!-- Fine Controls -->
+          <div class="px-5 py-4 bg-[#D8D8D6] border-t border-[#BCBCBA]">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-extrabold text-[#0a194f] uppercase tracking-wider">Kawalan Halus</span>
-              <button type="button" onclick="resetAdjustments()" class="text-xs font-bold text-[#4f93e6] hover:underline cursor-pointer">Set Semula</button>
+              <span class="text-xs font-bold text-[#0B0B0B] uppercase tracking-[0.16em]">Kawalan Halus</span>
+              <button type="button" onclick="resetAdjustments()" class="text-xs font-bold text-[#0B0B0B] underline hover:text-[#E87E04] transition cursor-pointer">Set Semula</button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="zoomRange">Zum</label><span id="zoomVal">100%</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="zoomRange">Zum</label><span id="zoomVal">100%</span></div>
                 <input type="range" id="zoomRange" min="0.5" max="3" step="0.01" value="1" class="w-full">
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="rotateRange">Putar</label><span id="rotateVal">0°</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="rotateRange">Putar</label><span id="rotateVal">0°</span></div>
                 <div class="flex items-center gap-2">
                   <input type="range" id="rotateRange" min="-180" max="180" step="1" value="0" class="w-full">
-                  <button type="button" onclick="rotate90()" class="px-2 py-1 text-xs font-bold bg-white border border-slate-300 rounded text-[#0a194f] cursor-pointer">+90°</button>
+                  <button type="button" onclick="rotate90()" class="px-2.5 py-1 text-xs font-bold bg-white border border-[#0B0B0B] text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition cursor-pointer">+90°</button>
                 </div>
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="posXRange">Paksi X (Kiri/Kanan)</label><span id="posXVal">0</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="posXRange">Paksi X (Kiri/Kanan)</label><span id="posXVal">0</span></div>
                 <input type="range" id="posXRange" min="-200" max="200" step="1" value="0" class="w-full">
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="posYRange">Paksi Y (Atas/Bawah)</label><span id="posYVal">0</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="posYRange">Paksi Y (Atas/Bawah)</label><span id="posYVal">0</span></div>
                 <input type="range" id="posYRange" min="-200" max="200" step="1" value="0" class="w-full">
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="brightnessRange">Kecerahan</label><span id="brightnessVal">100%</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="brightnessRange">Kecerahan</label><span id="brightnessVal">100%</span></div>
                 <input type="range" id="brightnessRange" min="50" max="150" step="1" value="100" class="w-full">
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="contrastRange">Kontras</label><span id="contrastVal">100%</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="contrastRange">Kontras</label><span id="contrastVal">100%</span></div>
                 <input type="range" id="contrastRange" min="50" max="150" step="1" value="100" class="w-full">
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="saturationRange">Ketepuan</label><span id="saturationVal">100%</span></div>
+                <div class="flex justify-between text-xs font-bold text-[#0B0B0B] mb-1.5"><label for="saturationRange">Ketepuan</label><span id="saturationVal">100%</span></div>
                 <input type="range" id="saturationRange" min="0" max="200" step="1" value="100" class="w-full">
               </div>
               <div>
-                <div class="text-xs font-semibold text-slate-700 mb-1">Warna Latar Bingkai</div>
+                <div class="text-xs font-bold text-[#0B0B0B] mb-1.5">Warna Latar Bingkai</div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="setBgColor('#007BFF')" class="w-6 h-6 rounded border border-slate-300 bg-[#007BFF] cursor-pointer"></button>
-                  <button type="button" onclick="setBgColor('#FFFFFF')" class="w-6 h-6 rounded border border-slate-300 bg-white cursor-pointer"></button>
-                  <button type="button" onclick="setBgColor('#0a194f')" class="w-6 h-6 rounded border border-slate-300 bg-[#0a194f] cursor-pointer"></button>
-                  <button type="button" onclick="setBgColor('#dc2626')" class="w-6 h-6 rounded border border-slate-300 bg-red-600 cursor-pointer"></button>
-                  <input type="color" id="customBgColor" value="#007BFF" class="w-6 h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
+                  <button type="button" onclick="setBgColor('#007BFF')" title="Biru Pasport" class="w-6 h-6 border border-[#0B0B0B] bg-[#007BFF] hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" onclick="setBgColor('#FFFFFF')" title="Putih" class="w-6 h-6 border border-[#0B0B0B] bg-white hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" onclick="setBgColor('#0B0B0B')" title="Hitam" class="w-6 h-6 border border-[#0B0B0B] bg-[#0B0B0B] hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" onclick="setBgColor('#E87E04')" title="Jingga" class="w-6 h-6 border border-[#0B0B0B] bg-[#E87E04] hover:scale-110 transition cursor-pointer"></button>
+                  <input type="color" id="customBgColor" value="#007BFF" class="w-6 h-6 cursor-pointer border border-[#0B0B0B] p-0 bg-transparent">
                 </div>
               </div>
             </div>
@@ -267,15 +355,20 @@
         </section>
       </div>
 
+      <!-- RIGHT COLUMN -->
       <div class="lg:col-span-5 flex flex-col gap-5">
-        <section class="rounded-xl bg-[#0a194f] text-white p-5 shadow-md border border-[#1b317a]">
-          <div class="text-xs uppercase tracking-wider text-blue-200 font-bold">Spesifikasi Dokumen</div>
-          <h2 class="text-lg font-extrabold mt-0.5">Tetapan Saiz & Kertas</h2>
+        <!-- Specs Card -->
+        <section class="bg-[#0B0B0B] text-white p-5 border border-[#0B0B0B]">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#E87E04] font-bold">Spesifikasi Dokumen</div>
+            <span class="w-2 h-2 bg-[#E87E04]"></span>
+          </div>
+          <h2 class="text-lg font-bold mt-1">Tetapan Saiz & Kertas</h2>
 
-          <div class="mt-4 space-y-3">
+          <div class="mt-4 space-y-3.5">
             <div>
-              <label for="presetSelect" class="block text-xs font-semibold text-blue-100 mb-1">Preset Rasmi</label>
-              <select id="presetSelect" class="w-full rounded-lg bg-white text-[#0a194f] px-3 py-2 text-sm font-bold outline-none">
+              <label for="presetSelect" class="block text-[11px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">Preset Rasmi</label>
+              <select id="presetSelect" class="w-full bg-white text-[#0B0B0B] px-3 py-2 text-sm font-bold outline-none border border-white focus:border-[#E87E04]">
                 <option value="my-passport" selected>Malaysia Pasport / IC / Lesen (35 × 50 mm)</option>
                 <option value="my-visa">Malaysia Visa (35 × 50 mm)</option>
                 <option value="us-visa">US Visa / Pasport (51 × 51 mm)</option>
@@ -284,22 +377,22 @@
               </select>
             </div>
 
-            <div id="customSizeBox" class="hidden grid grid-cols-2 gap-3 p-3 rounded-lg bg-white/10 border border-white/15">
-              <div><label for="customW" class="block text-[11px] font-semibold text-blue-100 mb-1">Lebar (mm)</label><input type="number" id="customW" value="35" min="10" max="150" class="w-full rounded bg-white text-[#0a194f] px-2.5 py-1.5 text-sm font-bold outline-none"></div>
-              <div><label for="customH" class="block text-[11px] font-semibold text-blue-100 mb-1">Tinggi (mm)</label><input type="number" id="customH" value="50" min="10" max="150" class="w-full rounded bg-white text-[#0a194f] px-2.5 py-1.5 text-sm font-bold outline-none"></div>
+            <div id="customSizeBox" class="hidden grid grid-cols-2 gap-3 p-3 bg-white/10 border border-white/20">
+              <div><label for="customW" class="block text-[11px] font-semibold text-neutral-300 mb-1">Lebar (mm)</label><input type="number" id="customW" value="35" min="10" max="150" class="w-full bg-white text-[#0B0B0B] px-2.5 py-1.5 text-sm font-bold outline-none"></div>
+              <div><label for="customH" class="block text-[11px] font-semibold text-neutral-300 mb-1">Tinggi (mm)</label><input type="number" id="customH" value="50" min="10" max="150" class="w-full bg-white text-[#0B0B0B] px-2.5 py-1.5 text-sm font-bold outline-none"></div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="paperSelect" class="block text-[11px] font-semibold text-blue-100 mb-1">Saiz Kertas</label>
-                <select id="paperSelect" class="w-full rounded-lg bg-white text-[#0a194f] px-3 py-2 text-sm font-bold outline-none">
+                <label for="paperSelect" class="block text-[11px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">Saiz Kertas</label>
+                <select id="paperSelect" class="w-full bg-white text-[#0B0B0B] px-3 py-2 text-sm font-bold outline-none">
                   <option value="A4" selected>A4 (210 × 297 mm)</option>
                   <option value="4R">4R (102 × 152 mm)</option>
                 </select>
               </div>
               <div>
-                <label for="copiesSelect" class="block text-[11px] font-semibold text-blue-100 mb-1">Bilangan</label>
-                <select id="copiesSelect" class="w-full rounded-lg bg-white text-[#0a194f] px-3 py-2 text-sm font-bold outline-none">
+                <label for="copiesSelect" class="block text-[11px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">Bilangan</label>
+                <select id="copiesSelect" class="w-full bg-white text-[#0B0B0B] px-3 py-2 text-sm font-bold outline-none">
                   <option value="2">2 Keping</option>
                   <option value="4" selected>4 Keping</option>
                   <option value="6">6 Keping</option>
@@ -309,80 +402,103 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2 border-t border-white/15 text-xs">
+            <!-- Interactive Quick Copies Bar -->
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold mb-1.5">Pilih Pantas Kepingan</div>
+              <div class="grid grid-cols-5 border border-neutral-600">
+                <button type="button" onclick="setCopiesQuick(2)" data-copy="2" class="copy-chip py-1.5 text-xs font-bold bg-[#1B1B1B] text-white hover:bg-[#E87E04] transition cursor-pointer">2</button>
+                <button type="button" onclick="setCopiesQuick(4)" data-copy="4" class="copy-chip py-1.5 text-xs font-bold bg-[#E87E04] text-white transition cursor-pointer">4</button>
+                <button type="button" onclick="setCopiesQuick(6)" data-copy="6" class="copy-chip py-1.5 text-xs font-bold bg-[#1B1B1B] text-white hover:bg-[#E87E04] transition cursor-pointer">6</button>
+                <button type="button" onclick="setCopiesQuick(8)" data-copy="8" class="copy-chip py-1.5 text-xs font-bold bg-[#1B1B1B] text-white hover:bg-[#E87E04] transition cursor-pointer">8</button>
+                <button type="button" onclick="setCopiesQuick(12)" data-copy="12" class="copy-chip py-1.5 text-xs font-bold bg-[#1B1B1B] text-white hover:bg-[#E87E04] transition cursor-pointer">12</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-white/15 text-xs">
               <div class="flex items-center gap-2">
-                <label for="gapInput" class="font-semibold text-blue-100">Jarak:</label>
-                <input type="number" id="gapInput" value="6" min="0" max="20" step="1" class="w-14 rounded bg-white text-[#0a194f] px-2 py-1 text-center font-bold outline-none">
-                <span class="text-blue-200">mm</span>
+                <label for="gapInput" class="font-semibold text-neutral-300">Jarak:</label>
+                <input type="number" id="gapInput" value="6" min="0" max="20" step="1" class="w-14 bg-white text-[#0B0B0B] px-2 py-1 text-center font-bold outline-none">
+                <span class="text-neutral-400">mm</span>
               </div>
               <label class="inline-flex items-center gap-2 font-semibold cursor-pointer">
-                <input type="checkbox" id="toggleCutLines" checked class="rounded text-[#4f93e6]">
+                <input type="checkbox" id="toggleCutLines" checked class="accent-[#E87E04]">
                 <span>Garisan Potong</span>
               </label>
             </div>
           </div>
         </section>
 
-        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+        <!-- Sheet Preview & Action Buttons -->
+        <section class="bg-[#E2E2E0] border border-[#BCBCBA] p-5">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-extrabold text-[#0a194f] uppercase tracking-wider">Pratonton Helaian</h2>
-            <span id="sheetInfoBadge" class="text-xs font-bold text-[#4b657b] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">A4 • 4 Keping</span>
+            <h2 class="text-xs font-bold text-[#0B0B0B] uppercase tracking-[0.16em]">Pratonton Helaian</h2>
+            <span id="sheetInfoBadge" class="text-xs font-bold text-[#0B0B0B] bg-white px-2.5 py-0.5 border border-[#0B0B0B]">A4 • 4 Keping</span>
           </div>
 
-          <div class="bg-[#dce3ec] rounded-lg p-4 flex items-center justify-center border border-slate-300 mb-4">
+          <div class="bg-[#CCCCC9] p-4 flex items-center justify-center border border-[#BCBCBA] mb-4">
             <canvas id="sheetPreviewCanvas" class="bg-white shadow max-w-full h-auto"></canvas>
           </div>
 
           <div class="flex flex-col gap-2">
-            <button type="button" onclick="openDonateModal('print')" class="w-full py-3 px-4 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white text-sm font-bold transition cursor-pointer">Cetak Terus (Saiz Tepat mm)</button>
-            <button type="button" onclick="openDonateModal('sheet')" class="w-full py-2.5 px-4 rounded-lg bg-[#4f93e6] hover:bg-[#3b82d6] text-white text-sm font-bold transition cursor-pointer">Muat Turun Helaian (PNG 300 DPI)</button>
-            <button type="button" onclick="openDonateModal('single')" class="w-full py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0a194f] border border-slate-300 text-sm font-bold transition cursor-pointer">Muat Turun 1 Keping (PNG)</button>
+            <button type="button" onclick="openDonateModal('print')" class="w-full py-3 px-4 bg-[#0B0B0B] hover:bg-[#E87E04] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer">
+              Cetak Terus (Saiz Tepat mm)
+            </button>
+            <button type="button" onclick="openDonateModal('sheet')" class="w-full py-2.5 px-4 bg-[#E87E04] hover:bg-[#0B0B0B] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer">
+              Muat Turun Helaian (PNG 300 DPI)
+            </button>
+            <button type="button" onclick="openDonateModal('single')" class="w-full py-2.5 px-4 bg-white hover:bg-[#0B0B0B] hover:text-white text-[#0B0B0B] border border-[#0B0B0B] text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer">
+              Muat Turun 1 Keping (PNG)
+            </button>
           </div>
         </section>
 
-        <section class="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600">
-          <div class="font-extrabold text-[#0a194f] uppercase tracking-wider mb-1.5">Semakan Pencetak</div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <div>• Kertas: <strong>A4 / 4R</strong></div>
-            <div>• Skala: <strong>100%</strong></div>
-            <div>• Margin: <strong>None</strong></div>
-            <div>• Warna: <strong>Color</strong></div>
+        <!-- Printer Checklist -->
+        <section class="bg-[#D8D8D6] border border-[#BCBCBA] p-4 text-xs text-[#0B0B0B]">
+          <div class="font-bold uppercase tracking-[0.16em] mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#E87E04]"></span>
+            <span>Semakan Pencetak</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[#4A4A48]">
+            <div>• Kertas: <strong class="text-[#0B0B0B]">A4 / 4R</strong></div>
+            <div>• Skala: <strong class="text-[#0B0B0B]">100%</strong></div>
+            <div>• Margin: <strong class="text-[#0B0B0B]">None</strong></div>
+            <div>• Warna: <strong class="text-[#0B0B0B]">Color</strong></div>
           </div>
         </section>
       </div>
     </div>
   </main>
 
-  <footer class="bg-[#0a194f] text-blue-200 py-3.5 text-center text-xs no-print">
+  <footer class="bg-[#0B0B0B] text-neutral-400 py-3.5 text-center text-xs no-print">
     Portal Foto Pasport &bull; Disusun oleh <span class="text-white font-bold">@JnolAi</span>
   </footer>
 
   <!-- MODAL SOKONGAN & QR DERMA -->
-  <div id="donateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0a194f]/70 backdrop-blur-xs p-4 no-print">
-    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-      <div class="bg-[#0a194f] px-6 py-4 text-white flex items-center justify-between">
+  <div id="donateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0B0B]/75 backdrop-blur-xs p-4 no-print">
+    <div class="bg-[#E2E2E0] max-w-md w-full overflow-hidden border-2 border-[#0B0B0B] shadow-2xl">
+      <div class="bg-[#0B0B0B] px-6 py-4 text-white flex items-center justify-between border-b-2 border-[#E87E04]">
         <div>
-          <div class="text-[11px] uppercase tracking-wider text-[#4f93e6] font-bold">Sokongan Pembangun</div>
-          <h3 class="text-base font-extrabold">Terima Kasih Menggunakan Alat Ini</h3>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-[#E87E04] font-bold">Sokongan Pembangun</div>
+          <h3 class="text-base font-bold">Terima Kasih Menggunakan Alat Ini</h3>
         </div>
-        <button type="button" onclick="closeDonateModal()" class="text-blue-200 hover:text-white cursor-pointer" title="Tutup">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        <button type="button" onclick="closeDonateModal()" class="text-neutral-400 hover:text-white cursor-pointer" title="Tutup">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
       <div class="p-6 text-center">
-        <p class="text-sm text-slate-700 leading-relaxed mb-3">Alat ini percuma untuk anda. Jika ia membantu menjimatkan masa dan kos kedai gambar, sumbangan ikhlas anda amat dihargai.</p>
-        <p class="text-xs text-slate-500 italic mb-4">“Setiap sumbangan — walau sekecil secawan kopi — jadi pembakar semangat untuk saya membina lebih banyak aplikasi berguna pada masa depan.”</p>
+        <p class="text-sm text-[#0B0B0B] leading-relaxed mb-3">Alat ini percuma untuk anda. Jika ia membantu menjimatkan masa dan kos kedai gambar, sumbangan ikhlas anda amat dihargai.</p>
+        <p class="text-xs text-[#6E6E6C] italic mb-4">“Setiap sumbangan — walau sekecil secawan kopi — jadi pembakar semangat untuk saya membina lebih banyak aplikasi berguna pada masa depan.”</p>
 
-        <div class="bg-slate-50 border border-slate-300 rounded-xl p-4 inline-flex flex-col items-center mb-5">
-          <img id="qrImage" src="./QR.jpeg?v=1" alt="QR Derma DuitNow / TNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x180.png?text=QR+Tidak+Dijumpai';" class="w-44 h-44 object-contain rounded-lg bg-white p-1.5 border border-slate-200">
-          <span class="mt-2.5 text-xs font-bold text-[#0a194f]">Imbas DuitNow / Touch 'n Go eWallet</span>
-          <span class="text-[11px] text-slate-500">Sokongan Pembangunan @JnolAi</span>
+        <div class="bg-white border border-[#0B0B0B] p-4 inline-flex flex-col items-center mb-5">
+          <img id="qrImage" src="./QR.jpeg?v=1" alt="QR Derma DuitNow / TNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x180.png?text=QR+Tidak+Dijumpai';" class="w-44 h-44 object-contain bg-white p-1 border border-[#BCBCBA]">
+          <span class="mt-2.5 text-xs font-bold text-[#0B0B0B]">Imbas DuitNow / Touch 'n Go eWallet</span>
+          <span class="text-[11px] text-[#6E6E6C]">Sokongan Pembangunan @JnolAi</span>
         </div>
 
         <div class="flex flex-col gap-2">
-          <button type="button" id="proceedActionBtn" onclick="executePendingAction()" class="w-full py-3 px-4 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white font-bold text-sm transition cursor-pointer">Teruskan Muat Turun / Cetak</button>
-          <button type="button" onclick="closeDonateModal()" class="w-full py-2 px-4 rounded-lg text-slate-500 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">Kembali ke Penyunting</button>
+          <button type="button" id="proceedActionBtn" onclick="executePendingAction()" class="w-full py-3 px-4 bg-[#0B0B0B] hover:bg-[#E87E04] text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer">Teruskan Muat Turun / Cetak</button>
+          <button type="button" onclick="closeDonateModal()" class="w-full py-2 px-4 text-[#6E6E6C] hover:text-[#0B0B0B] text-xs font-bold uppercase tracking-wider transition cursor-pointer">Kembali ke Penyunting</button>
         </div>
       </div>
     </div>
@@ -464,12 +580,37 @@
     function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
       const content = document.getElementById('toastContent');
-      content.className = `flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-xl text-sm font-semibold text-white ${isError ? 'bg-red-700' : 'bg-[#0a194f] border border-white/15'}`;
+      content.className = `flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-white shadow-xl border-l-4 ${isError ? 'bg-red-700 border-white' : 'bg-[#0B0B0B] border-[#E87E04]'}`;
       document.getElementById('toastIcon').textContent = isError ? '!' : '✓';
       document.getElementById('toastMessage').textContent = message;
       toast.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function setPaperQuick(paper) {
+      state.paper = paper;
+      paperSelect.value = paper;
+      syncQuickControls();
+      renderSheetPreview();
+      showToast(`Kertas ditukar kepada ${paper}.`);
+    }
+
+    function setCopiesQuick(count) {
+      state.copies = count;
+      copiesSelect.value = String(count);
+      syncQuickControls();
+      renderSheetPreview();
+    }
+
+    function syncQuickControls() {
+      document.getElementById('topPaperA4').classList.toggle('active', state.paper === 'A4');
+      document.getElementById('topPaper4R').classList.toggle('active', state.paper === '4R');
+      document.querySelectorAll('.copy-chip').forEach((btn) => {
+        const active = parseInt(btn.dataset.copy, 10) === state.copies;
+        btn.classList.toggle('bg-[#E87E04]', active);
+        btn.classList.toggle('bg-[#1B1B1B]', !active);
+      });
     }
 
     function openDonateModal(action) {
@@ -517,7 +658,8 @@
       canvasFrame.style.width = `${Math.round(frameW)}px`; canvasFrame.style.height = `${Math.round(frameH)}px`;
       editorCanvas.width = Math.round(state.photoWidthMm * 12); editorCanvas.height = Math.round(state.photoHeightMm * 12);
       document.getElementById('activeSizeBadge').textContent = `${state.presetName}: ${state.photoWidthMm} × ${state.photoHeightMm} mm`;
-      document.getElementById('stripSize').textContent = `${state.photoWidthMm} × ${state.photoHeightMm} mm`;
+      document.getElementById('stripSize').textContent = `${state.photoWidthMm}×${state.photoHeightMm}`;
+      document.getElementById('stripPresetLabel').textContent = state.presetName;
     }
 
     function drawSinglePhoto(ctx, width, height) {
@@ -555,10 +697,10 @@
         const x = (startX + col * (state.photoWidthMm + state.gapMm)) * scale, y = (paper.padding + row * (state.photoHeightMm + state.gapMm)) * scale;
         const w = state.photoWidthMm * scale, h = state.photoHeightMm * scale;
         ctx.drawImage(tempCanvas, x, y, w, h);
-        if (state.showCutLines) { ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.strokeRect(x, y, w, h); ctx.restore(); }
+        if (state.showCutLines) { ctx.save(); ctx.strokeStyle = '#6E6E6C'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.strokeRect(x, y, w, h); ctx.restore(); }
       }
       document.getElementById('sheetInfoBadge').textContent = `${state.paper} • ${state.copies} Keping`;
-      document.getElementById('stripPaper').textContent = `${state.paper} • ${state.copies} Keping`;
+      document.getElementById('stripPaper').textContent = `${state.paper} • ${state.copies}`;
     }
 
     function printSheet() {
@@ -573,7 +715,7 @@
       printSheetEl.style.gridTemplateColumns = `repeat(${cols}, ${state.photoWidthMm}mm)`; printSheetEl.style.gap = `${state.gapMm}mm`; printSheetEl.innerHTML = '';
       for (let i = 0; i < state.copies; i++) {
         const box = document.createElement('div'); box.className = 'print-photo-item'; box.style.width = `${state.photoWidthMm}mm`; box.style.height = `${state.photoHeightMm}mm`;
-        if (state.showCutLines) box.style.border = '0.25mm dashed #94a3b8';
+        if (state.showCutLines) box.style.border = '0.25mm dashed #6E6E6C';
         const img = document.createElement('img'); img.src = dataUrl; box.appendChild(img); printSheetEl.appendChild(box);
       }
       setTimeout(() => window.print(), 150);
@@ -592,7 +734,7 @@
         const col = i % cols, row = Math.floor(i / cols);
         const x = Math.round((startX + col * (state.photoWidthMm + state.gapMm)) * MM_TO_PX_300DPI), y = Math.round((paper.padding + row * (state.photoHeightMm + state.gapMm)) * MM_TO_PX_300DPI);
         ctx.drawImage(singleCanvas, x, y, singleW, singleH);
-        if (state.showCutLines) { ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.setLineDash([12, 8]); ctx.strokeRect(x, y, singleW, singleH); ctx.restore(); }
+        if (state.showCutLines) { ctx.save(); ctx.strokeStyle = '#6E6E6C'; ctx.lineWidth = 2; ctx.setLineDash([12, 8]); ctx.strokeRect(x, y, singleW, singleH); ctx.restore(); }
       }
       triggerDownload(exportCanvas.toDataURL('image/png', 1.0), `Helaian-Pasport-${state.paper}-${state.photoWidthMm}x${state.photoHeightMm}mm-300DPI.png`);
       showToast('Helaian 300 DPI berjaya dimuat turun.');
@@ -653,12 +795,12 @@
     });
     customW.addEventListener('input', () => { state.photoWidthMm = Math.max(10, Math.min(150, parseFloat(customW.value) || 35)); updateEditorFrameSize(); renderAll(); });
     customH.addEventListener('input', () => { state.photoHeightMm = Math.max(10, Math.min(150, parseFloat(customH.value) || 50)); updateEditorFrameSize(); renderAll(); });
-    paperSelect.addEventListener('change', () => { state.paper = paperSelect.value; renderSheetPreview(); });
-    copiesSelect.addEventListener('change', () => { state.copies = parseInt(copiesSelect.value, 10); renderSheetPreview(); });
+    paperSelect.addEventListener('change', () => { state.paper = paperSelect.value; syncQuickControls(); renderSheetPreview(); });
+    copiesSelect.addEventListener('change', () => { state.copies = parseInt(copiesSelect.value, 10); syncQuickControls(); renderSheetPreview(); });
     gapInput.addEventListener('input', () => { state.gapMm = Math.max(0, Math.min(20, parseFloat(gapInput.value) || 0)); renderSheetPreview(); });
     toggleCutLines.addEventListener('change', () => { state.showCutLines = toggleCutLines.checked; renderSheetPreview(); });
 
-    window.addEventListener('DOMContentLoaded', () => { updateEditorFrameSize(); renderSheetPreview(); });
+    window.addEventListener('DOMContentLoaded', () => { updateEditorFrameSize(); syncQuickControls(); renderSheetPreview(); });
   </script>
 </body>
 </html>
