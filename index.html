@@ -125,7 +125,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-[#007BFF] text-white flex items-center justify-center shadow-sm">
-          <!-- Camera / ID Icon -->
           <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h2l1.5-2h7L17 5h2a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
             <circle cx="12" cy="12" r="3.5" />
@@ -173,7 +172,7 @@
           </div>
 
           <div class="p-5 flex flex-col items-center">
-            <!-- Upload Drop Zone (shown when no image loaded, or can be clicked) -->
+            <!-- Upload Drop Zone -->
             <div id="dropZone" class="w-full max-w-md border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center bg-slate-50 hover:bg-blue-50/40 hover:border-[#007BFF] transition cursor-pointer">
               <div class="w-14 h-14 mx-auto rounded-full bg-blue-100 text-[#007BFF] flex items-center justify-center mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -190,21 +189,15 @@
             <!-- Interactive Canvas Container -->
             <div id="editorContainer" class="hidden w-full flex flex-col items-center">
               <div class="editor-stage relative rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center justify-center w-full overflow-hidden">
-                <!-- Exact aspect ratio box controlled by JS -->
                 <div id="canvasFrame" class="relative shadow-xl rounded-sm overflow-hidden cursor-grab active:cursor-grabbing ring-2 ring-[#007BFF]">
                   <canvas id="editorCanvas" class="block w-full h-full"></canvas>
 
                   <!-- Head & Eye Alignment Overlay (SVG) -->
                   <svg id="guideOverlay" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <!-- Top headroom line (~12%) -->
                     <line x1="0" y1="12" x2="100" y2="12" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
-                    <!-- Center vertical line -->
                     <line x1="50" y1="0" x2="50" y2="100" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="2,2" />
-                    <!-- Eye level band (40% - 48%) -->
                     <line x1="0" y1="44" x2="100" y2="44" stroke="#eab308" stroke-width="0.6" stroke-dasharray="2,2" />
-                    <!-- Chin line (~74%) -->
                     <line x1="0" y1="74" x2="100" y2="74" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
-                    <!-- Head oval guide -->
                     <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.8" stroke-dasharray="3,2" />
                     <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.4" stroke-dasharray="3,2" />
                   </svg>
@@ -235,7 +228,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-            <!-- Zoom -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="zoomRange">Zum (Zoom)</label>
@@ -244,7 +236,6 @@
               <input type="range" id="zoomRange" min="0.5" max="3" step="0.01" value="1" class="w-full">
             </div>
 
-            <!-- Rotate -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="rotateRange">Putar (Rotate)</label>
@@ -258,7 +249,6 @@
               </div>
             </div>
 
-            <!-- Position X -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="posXRange">Kedudukan Kiri / Kanan (X)</label>
@@ -267,7 +257,6 @@
               <input type="range" id="posXRange" min="-200" max="200" step="1" value="0" class="w-full">
             </div>
 
-            <!-- Position Y -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="posYRange">Kedudukan Atas / Bawah (Y)</label>
@@ -276,7 +265,6 @@
               <input type="range" id="posYRange" min="-200" max="200" step="1" value="0" class="w-full">
             </div>
 
-            <!-- Brightness -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="brightnessRange">Kecerahan (Brightness)</label>
@@ -285,7 +273,6 @@
               <input type="range" id="brightnessRange" min="50" max="150" step="1" value="100" class="w-full">
             </div>
 
-            <!-- Contrast -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="contrastRange">Kontras (Contrast)</label>
@@ -294,7 +281,6 @@
               <input type="range" id="contrastRange" min="50" max="150" step="1" value="100" class="w-full">
             </div>
 
-            <!-- Saturation -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <label for="saturationRange">Ketepuan Warna (Saturation)</label>
@@ -303,7 +289,6 @@
               <input type="range" id="saturationRange" min="0" max="200" step="1" value="100" class="w-full">
             </div>
 
-            <!-- Background Fill Color -->
             <div>
               <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
                 <span>Warna Latar Bingkai</span>
@@ -328,7 +313,6 @@
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-4">3. Saiz Pasport & Helaian Cetak</h2>
 
-          <!-- Passport Size Preset -->
           <div class="mb-4">
             <label for="presetSelect" class="block text-xs font-medium text-slate-700 mb-1.5">Preset Saiz Rasmi</label>
             <select id="presetSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-[#007BFF] focus:ring-2 focus:ring-blue-100 outline-none">
@@ -340,7 +324,6 @@
             </select>
           </div>
 
-          <!-- Custom Size Inputs -->
           <div id="customSizeBox" class="hidden grid grid-cols-2 gap-3 mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
             <div>
               <label for="customW" class="block text-xs font-medium text-slate-600 mb-1">Lebar (mm)</label>
@@ -353,7 +336,6 @@
           </div>
 
           <div class="grid grid-cols-2 gap-3 mb-4">
-            <!-- Paper Size -->
             <div>
               <label for="paperSelect" class="block text-xs font-medium text-slate-700 mb-1.5">Saiz Kertas</label>
               <select id="paperSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#007BFF] outline-none">
@@ -362,7 +344,6 @@
               </select>
             </div>
 
-            <!-- Copy Count -->
             <div>
               <label for="copiesSelect" class="block text-xs font-medium text-slate-700 mb-1.5">Bilangan Salinan</label>
               <select id="copiesSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#007BFF] outline-none">
@@ -376,14 +357,12 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-            <!-- Gap mm -->
             <div class="flex items-center gap-2">
               <label for="gapInput" class="text-xs font-medium text-slate-700">Jarak (Gap):</label>
               <input type="number" id="gapInput" value="6" min="0" max="20" step="1" class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm text-center focus:border-[#007BFF] outline-none">
               <span class="text-xs text-slate-500">mm</span>
             </div>
 
-            <!-- Cut lines toggle -->
             <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
               <input type="checkbox" id="toggleCutLines" checked class="rounded text-[#007BFF] focus:ring-[#007BFF]">
               <span>Garisan Potong</span>
@@ -400,28 +379,27 @@
             </span>
           </div>
 
-          <!-- Sheet Preview Canvas -->
           <div class="bg-slate-200/70 rounded-xl p-4 flex items-center justify-center border border-slate-200 mb-5">
             <canvas id="sheetPreviewCanvas" class="bg-white shadow-md rounded-[2px] max-w-full h-auto"></canvas>
           </div>
 
-          <!-- Action Buttons -->
+          <!-- Action Buttons (Triggers Donate Modal First) -->
           <div class="flex flex-col gap-2.5">
-            <button type="button" onclick="printSheet()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#007BFF] hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            <button type="button" onclick="openDonateModal('print')" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#007BFF] hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
               </svg>
               Cetak Terus (Saiz Tepat mm)
             </button>
 
-            <button type="button" onclick="downloadSheet300DPI()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            <button type="button" onclick="openDonateModal('sheet')" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
               Muat Turun Helaian (PNG 300 DPI)
             </button>
 
-            <button type="button" onclick="downloadSinglePhoto()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer">
+            <button type="button" onclick="openDonateModal('single')" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
@@ -454,6 +432,57 @@
     </div>
   </main>
 
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+    &copy; 2026 Studio Foto Pasport Malaysia &bull; Dibangunkan oleh <span class="font-semibold text-slate-700">@JnolAi</span>
+  </footer>
+
+  <!-- MODAL SOKONGAN & QR DERMA -->
+  <div id="donateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-100 animate-fade-in">
+      <!-- Top Accent Bar -->
+      <div class="bg-gradient-to-r from-[#007BFF] to-blue-600 px-6 py-4 text-white text-center relative">
+        <button type="button" onclick="closeDonateModal()" class="absolute top-3.5 right-3.5 text-white/80 hover:text-white cursor-pointer" title="Tutup">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="text-2xl mb-1">☕✨</div>
+        <h3 class="text-lg font-bold leading-snug">Terima Kasih Menggunakan Aplikasi Ini!</h3>
+      </div>
+
+      <!-- Body Content -->
+      <div class="p-6 text-center">
+        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+          Aplikasi ini dibina secara <strong>percuma</strong> untuk memudahkan urusan harian anda. Jika ia membantu menjimatkan masa dan wang anda, sudilah kiranya berkongsi sedikit <strong>tanda sokongan ikhlas</strong>.
+        </p>
+        <p class="text-xs text-slate-500 italic mb-4">
+          “Setiap sumbangan anda — walau sekecil secawan kopi — amat bermakna sebagai pembakar semangat untuk saya terus mencipta lebih banyak aplikasi bermanfaat di masa akan datang.”
+        </p>
+
+        <!-- QR Code Container (Gantikan URL/src dengan gambar QR anda sendiri) -->
+        <div class="bg-slate-50 border-2 border-dashed border-blue-200 rounded-xl p-4 inline-flex flex-col items-center mb-5">
+          <img id="qrImage"
+               src="https://via.placeholder.com/180x180.png?text=Letak+QR+DuitNow+Di+Sini"
+               alt="QR Derma DuitNow / TNG"
+               class="w-44 h-44 object-contain rounded-lg bg-white p-1.5 shadow-sm border border-slate-200">
+          <span class="mt-2.5 text-xs font-semibold text-slate-700">Imbas DuitNow / Touch 'n Go eWallet</span>
+          <span class="text-[11px] text-slate-400">Sokongan Pembangunan @JnolAi</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col gap-2">
+          <button type="button" id="proceedActionBtn" onclick="executePendingAction()" class="w-full py-3 px-4 rounded-xl bg-[#007BFF] hover:bg-blue-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
+            Teruskan Muat Turun / Cetak
+          </button>
+          <button type="button" onclick="closeDonateModal()" class="w-full py-2 px-4 rounded-xl text-slate-500 hover:bg-slate-100 text-xs font-medium transition cursor-pointer">
+            Kembali ke Penyunting
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden Exact-Size Print Area -->
   <div id="printArea">
     <div id="printSheet"></div>
@@ -473,12 +502,11 @@
       photoWidthMm: 35,
       photoHeightMm: 50,
       presetName: 'Malaysia Pasport',
-      paper: 'A4', // 'A4' (210x297) or '4R' (102x152)
+      paper: 'A4',
       copies: 4,
       gapMm: 6,
       showCutLines: true,
       showGuide: true,
-      // Editor adjustments
       zoom: 1,
       posX: 0,
       posY: 0,
@@ -501,8 +529,8 @@
       '4R': { w: 102, h: 152, padding: 6 }
     };
 
-    // High-res constant for 300 DPI conversion (1 inch = 25.4 mm)
     const MM_TO_PX_300DPI = 300 / 25.4;
+    let pendingAction = null; // 'print', 'sheet', or 'single'
 
     // DOM Elements
     const fileInput = document.getElementById('fileInput');
@@ -514,6 +542,8 @@
     const guideOverlay = document.getElementById('guideOverlay');
     const sheetPreviewCanvas = document.getElementById('sheetPreviewCanvas');
     const sheetPreviewCtx = sheetPreviewCanvas.getContext('2d');
+    const donateModal = document.getElementById('donateModal');
+    const proceedActionBtn = document.getElementById('proceedActionBtn');
 
     // Toast notification helper
     let toastTimer = null;
@@ -535,6 +565,50 @@
         toast.classList.add('hidden');
       }, 3000);
     }
+
+    /**
+     * Donate Modal Controller
+     */
+    function openDonateModal(action) {
+      if (!state.image) {
+        const msg = action === 'print'
+          ? 'Sila muat naik gambar dahulu sebelum mencetak.'
+          : 'Sila muat naik gambar dahulu sebelum memuat turun.';
+        showToast(msg, true);
+        return;
+      }
+
+      pendingAction = action;
+      if (action === 'print') {
+        proceedActionBtn.textContent = 'Teruskan untuk Cetak';
+      } else if (action === 'sheet') {
+        proceedActionBtn.textContent = 'Teruskan Muat Turun Helaian (300 DPI)';
+      } else {
+        proceedActionBtn.textContent = 'Teruskan Muat Turun 1 Keping';
+      }
+
+      donateModal.classList.remove('hidden');
+      donateModal.classList.add('flex');
+    }
+
+    function closeDonateModal() {
+      donateModal.classList.add('hidden');
+      donateModal.classList.remove('flex');
+      pendingAction = null;
+    }
+
+    function executePendingAction() {
+      const action = pendingAction;
+      closeDonateModal();
+      if (action === 'print') printSheet();
+      else if (action === 'sheet') downloadSheet300DPI();
+      else if (action === 'single') downloadSinglePhoto();
+    }
+
+    // Close modal if user clicks outside box
+    donateModal.addEventListener('click', (e) => {
+      if (e.target === donateModal) closeDonateModal();
+    });
 
     /**
      * File Upload & Drag-and-Drop
@@ -577,7 +651,6 @@
         const img = new Image();
         img.onload = () => {
           state.image = img;
-          // Auto-reset position/zoom nicely for new image
           state.zoom = 1;
           state.posX = 0;
           state.posY = 0;
@@ -598,9 +671,6 @@
       reader.readAsDataURL(file);
     }
 
-    /**
-     * Update Editor Frame Aspect Ratio & Dimensions
-     */
     function updateEditorFrameSize() {
       const maxDisplayHeight = 360;
       const ratio = state.photoWidthMm / state.photoHeightMm;
@@ -615,7 +685,6 @@
       canvasFrame.style.width = `${Math.round(frameW)}px`;
       canvasFrame.style.height = `${Math.round(frameH)}px`;
 
-      // Internal crisp canvas resolution
       editorCanvas.width = Math.round(state.photoWidthMm * 12);
       editorCanvas.height = Math.round(state.photoHeightMm * 12);
 
@@ -623,17 +692,12 @@
         `${state.presetName}: ${state.photoWidthMm} × ${state.photoHeightMm} mm`;
     }
 
-    /**
-     * Render single photo onto any given 2D context
-     */
     function drawSinglePhoto(ctx, width, height) {
-      // Fill background color
       ctx.save();
       ctx.fillStyle = state.bgColor;
       ctx.fillRect(0, 0, width, height);
 
       if (!state.image) {
-        // Placeholder visual when no photo uploaded yet
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
         const cx = width / 2;
         const headR = Math.min(width, height) * 0.16;
@@ -647,10 +711,8 @@
         return;
       }
 
-      // Apply filters
       ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturation}%)`;
 
-      // Calculate base cover scale
       const imgRatio = state.image.width / state.image.height;
       const boxRatio = width / height;
       let drawW, drawH;
@@ -663,7 +725,6 @@
         drawH = width / imgRatio;
       }
 
-      // Transform from center with normalized X/Y offset
       const offsetX = (state.posX / 200) * (width * 0.5);
       const offsetY = (state.posY / 200) * (height * 0.5);
 
@@ -675,17 +736,11 @@
       ctx.restore();
     }
 
-    /**
-     * Render Editor Canvas + Sheet Preview Canvas
-     */
     function renderAll() {
       drawSinglePhoto(editorCtx, editorCanvas.width, editorCanvas.height);
       renderSheetPreview();
     }
 
-    /**
-     * Compute Optimal Grid Columns & Rows for Paper
-     */
     function calculateGridLayout(paperW, paperH, padding, itemW, itemH, gap, copies) {
       const usableW = paperW - padding * 2;
       const maxCols = Math.max(1, Math.floor((usableW + gap) / (itemW + gap)));
@@ -702,12 +757,9 @@
       return { cols, rows };
     }
 
-    /**
-     * Render Sheet Preview on Right Panel
-     */
     function renderSheetPreview() {
       const paper = PAPERS[state.paper];
-      const previewScale = 2.1; // visual pixels per mm in preview canvas
+      const previewScale = 2.1;
       const maxPreviewW = 340;
       const scale = Math.min(previewScale, maxPreviewW / paper.w);
 
@@ -718,7 +770,6 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, sheetPreviewCanvas.width, sheetPreviewCanvas.height);
 
-      // Prepare single photo canvas
       const tempCanvas = document.createElement('canvas');
       tempCanvas.width = Math.round(state.photoWidthMm * 10);
       tempCanvas.height = Math.round(state.photoHeightMm * 10);
@@ -761,15 +812,7 @@
         `${state.paper} • ${state.copies} Keping`;
     }
 
-    /**
-     * Direct Exact-Size Print (mm locked via CSS @page)
-     */
     function printSheet() {
-      if (!state.image) {
-        showToast('Sila muat naik gambar dahulu sebelum mencetak.', true);
-        return;
-      }
-
       const paper = PAPERS[state.paper];
       const pageStyle = document.getElementById('dynamicPageStyle');
       if (state.paper === '4R') {
@@ -778,7 +821,6 @@
         pageStyle.textContent = `@page { size: A4 portrait; margin: 0; }`;
       }
 
-      // Generate high-res single photo data URL
       const singleCanvas = document.createElement('canvas');
       singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
       singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
@@ -813,21 +855,12 @@
         printSheetEl.appendChild(box);
       }
 
-      // Trigger print after image decodes
       setTimeout(() => {
         window.print();
       }, 150);
     }
 
-    /**
-     * Download Full Print Sheet at 300 DPI (PNG)
-     */
     function downloadSheet300DPI() {
-      if (!state.image) {
-        showToast('Sila muat naik gambar dahulu sebelum memuat turun.', true);
-        return;
-      }
-
       const paper = PAPERS[state.paper];
       const exportCanvas = document.createElement('canvas');
       exportCanvas.width = Math.round(paper.w * MM_TO_PX_300DPI);
@@ -879,15 +912,7 @@
       showToast('Helaian 300 DPI berjaya dimuat turun!');
     }
 
-    /**
-     * Download Single Passport Photo (PNG 300 DPI)
-     */
     function downloadSinglePhoto() {
-      if (!state.image) {
-        showToast('Sila muat naik gambar dahulu.', true);
-        return;
-      }
-
       const singleCanvas = document.createElement('canvas');
       singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
       singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
@@ -909,9 +934,6 @@
       document.body.removeChild(link);
     }
 
-    /**
-     * Drag directly on canvas (Mouse & Touch)
-     */
     let isDragging = false;
     let dragStartX = 0;
     let dragStartY = 0;
@@ -958,9 +980,6 @@
     }, { passive: false });
     canvasFrame.addEventListener('touchend', endDrag);
 
-    /**
-     * Controls Event Listeners
-     */
     function syncControlsToState() {
       document.getElementById('zoomRange').value = state.zoom;
       document.getElementById('zoomVal').textContent = `${Math.round(state.zoom * 100)}%`;
@@ -1089,7 +1108,6 @@
       renderSheetPreview();
     });
 
-    // Initialize default view on load
     window.addEventListener('DOMContentLoaded', () => {
       updateEditorFrameSize();
       renderSheetPreview();
