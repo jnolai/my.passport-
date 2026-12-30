@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Cetak Gambar Pasport Malaysia (35x50mm)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #e5e7eb;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .toolbar {
+    margin-bottom: 16px;
+    text-align: center;
+    background: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .toolbar button {
+    background: #007BFF;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .toolbar button:hover {
+    background: #0056b3;
+  }
+
+  .a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    padding: 20mm;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: grid;
+    grid-template-columns: repeat(2, 35mm);
+    grid-template-rows: repeat(2, 50mm);
+    gap: 10mm;
+    justify-content: center;
+    align-content: start;
+  }
+
+  .photo-box {
+    width: 35mm;
+    height: 50mm;
+    border: 0.3mm dashed #9ca3af;
+    overflow: hidden;
+    background: #007BFF;
+  }
+
+  .photo-box img {
+    width: 35mm;
+    height: 50mm;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .toolbar {
+      display: none;
+    }
+    .a4-sheet {
+      box-shadow: none;
+      margin: 0;
+      width: 210mm;
+      height: 297mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div><strong>Saiz dikunci tepat:</strong> 35mm × 50mm (4 keping pada A4)</div>
+    <button onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+  </div>
+
+  <div class="a4-sheet">
+    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 1"></div>
+    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 2"></div>
+    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 3"></div>
+    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 4"></div>
+  </div>
+
+</body>
+</html>
