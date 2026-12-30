@@ -1,114 +1,1099 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8">
-<title>Cetak Gambar Pasport Malaysia (35x50mm)</title>
-<style>
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    background: #e5e7eb;
-    font-family: Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px 0;
-  }
-
-  .toolbar {
-    margin-bottom: 16px;
-    text-align: center;
-    background: #ffffff;
-    padding: 12px 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  }
-
-  .toolbar button {
-    background: #007BFF;
-    color: #ffffff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-
-  .toolbar button:hover {
-    background: #0056b3;
-  }
-
-  .a4-sheet {
-    width: 210mm;
-    height: 297mm;
-    background: #ffffff;
-    padding: 20mm;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    display: grid;
-    grid-template-columns: repeat(2, 35mm);
-    grid-template-rows: repeat(2, 50mm);
-    gap: 10mm;
-    justify-content: center;
-    align-content: start;
-  }
-
-  .photo-box {
-    width: 35mm;
-    height: 50mm;
-    border: 0.3mm dashed #9ca3af;
-    overflow: hidden;
-    background: #007BFF;
-  }
-
-  .photo-box img {
-    width: 35mm;
-    height: 50mm;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-  }
-
-  @media print {
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Foto Pasport Malaysia — Pembuat & Penjana Helaian Cetak</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
     body {
-      background: none;
-      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
     }
-    .toolbar {
+
+    /* Custom Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #007BFF;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Drag area active state */
+    .drop-active {
+      border-color: #007BFF !important;
+      background-color: #eff6ff !important;
+    }
+
+    /* Editor Canvas Wrapper */
+    .editor-stage {
+      touch-action: none;
+      user-select: none;
+      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+                        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+                        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    /* Print Styles - Exact Physical Millimeter Lock */
+    #printArea {
       display: none;
     }
-    .a4-sheet {
-      box-shadow: none;
-      margin: 0;
-      width: 210mm;
-      height: 297mm;
+
+    @media print {
+      @page {
+        margin: 0;
+      }
+
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #printArea {
+        display: flex !important;
+        justify-content: center;
+        align-items: flex-start;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+
+      #printSheet {
+        background: #ffffff;
+        display: grid;
+        justify-content: center;
+        align-content: start;
+        box-sizing: border-box;
+      }
+
+      .print-photo-item {
+        box-sizing: border-box;
+        overflow: hidden;
+        display: block;
+      }
+
+      .print-photo-item img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: fill;
+      }
     }
-  }
-</style>
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <div class="toolbar">
-    <div><strong>Saiz dikunci tepat:</strong> 35mm × 50mm (4 keping pada A4)</div>
-    <button onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+    <div id="toastContent" class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium bg-slate-900 text-white">
+      <span id="toastIcon"></span>
+      <span id="toastMessage"></span>
+    </div>
   </div>
 
-  <div class="a4-sheet">
-    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 1"></div>
-    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 2"></div>
-    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 3"></div>
-    <div class="photo-box"><img src="Untitled Design.png" alt="Pasport 4"></div>
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#007BFF] text-white flex items-center justify-center shadow-sm">
+          <!-- Camera / ID Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h2l1.5-2h7L17 5h2a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+            <circle cx="12" cy="12" r="3.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Studio Foto Pasport Malaysia</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Pembuat Foto Pasport & Penjana Helaian Cetak A4/4R (300 DPI)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openUploadDialog()" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden sm:inline">Tukar Gambar</span>
+          <span class="sm:hidden">Upload</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+    <!-- Hidden File Input -->
+    <input type="file" id="fileInput" accept="image/*" class="hidden">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Editor & Upload (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+
+        <!-- Card 1: Editor & Live Preview -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">1. Penyunting Foto (Live Preview)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Seret gambar untuk melaras kedudukan muka di dalam bingkai.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100">
+              <input type="checkbox" id="toggleGuide" checked class="rounded text-[#007BFF] focus:ring-[#007BFF]">
+              <span>Garisan Panduan Muka</span>
+            </label>
+          </div>
+
+          <div class="p-5 flex flex-col items-center">
+            <!-- Upload Drop Zone (shown when no image loaded, or can be clicked) -->
+            <div id="dropZone" class="w-full max-w-md border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center bg-slate-50 hover:bg-blue-50/40 hover:border-[#007BFF] transition cursor-pointer">
+              <div class="w-14 h-14 mx-auto rounded-full bg-blue-100 text-[#007BFF] flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">Klik atau seret gambar anda ke sini</p>
+              <p class="text-xs text-slate-500 mt-1">Menyokong JPG, PNG, WEBP dari komputer atau telefon</p>
+              <button type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#007BFF] hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+                Pilih Gambar
+              </button>
+            </div>
+
+            <!-- Interactive Canvas Container -->
+            <div id="editorContainer" class="hidden w-full flex flex-col items-center">
+              <div class="editor-stage relative rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center justify-center w-full overflow-hidden">
+                <!-- Exact aspect ratio box controlled by JS -->
+                <div id="canvasFrame" class="relative shadow-xl rounded-sm overflow-hidden cursor-grab active:cursor-grabbing ring-2 ring-[#007BFF]">
+                  <canvas id="editorCanvas" class="block w-full h-full"></canvas>
+
+                  <!-- Head & Eye Alignment Overlay (SVG) -->
+                  <svg id="guideOverlay" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <!-- Top headroom line (~12%) -->
+                    <line x1="0" y1="12" x2="100" y2="12" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
+                    <!-- Center vertical line -->
+                    <line x1="50" y1="0" x2="50" y2="100" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="2,2" />
+                    <!-- Eye level band (40% - 48%) -->
+                    <line x1="0" y1="44" x2="100" y2="44" stroke="#eab308" stroke-width="0.6" stroke-dasharray="2,2" />
+                    <!-- Chin line (~74%) -->
+                    <line x1="0" y1="74" x2="100" y2="74" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
+                    <!-- Head oval guide -->
+                    <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="0.8" stroke-dasharray="3,2" />
+                    <ellipse cx="50" cy="43" rx="26" ry="31" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.4" stroke-dasharray="3,2" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Quick Guide Legend & Dimension Badge -->
+              <div class="w-full mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <span id="activeSizeBadge" class="inline-flex items-center gap-1.5 font-semibold text-[#007BFF] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+                  Malaysia Pasport: 35 × 50 mm
+                </span>
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-red-500 inline-block"></span> Atas Kepala & Dagu</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-yellow-500 inline-block"></span> Aras Mata</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Adjustment Controls -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">2. Pelarasan Gambar</h2>
+            <button type="button" onclick="resetAdjustments()" class="text-xs font-medium text-[#007BFF] hover:text-blue-700 hover:underline cursor-pointer">
+              Set Semula
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+            <!-- Zoom -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="zoomRange">Zum (Zoom)</label>
+                <span id="zoomVal" class="text-slate-500">100%</span>
+              </div>
+              <input type="range" id="zoomRange" min="0.5" max="3" step="0.01" value="1" class="w-full">
+            </div>
+
+            <!-- Rotate -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="rotateRange">Putar (Rotate)</label>
+                <span id="rotateVal" class="text-slate-500">0°</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="range" id="rotateRange" min="-180" max="180" step="1" value="0" class="w-full">
+                <button type="button" onclick="rotate90()" title="Putar 90 darjah" class="px-2 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 rounded-md text-slate-700 whitespace-nowrap cursor-pointer">
+                  +90°
+                </button>
+              </div>
+            </div>
+
+            <!-- Position X -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="posXRange">Kedudukan Kiri / Kanan (X)</label>
+                <span id="posXVal" class="text-slate-500">0</span>
+              </div>
+              <input type="range" id="posXRange" min="-200" max="200" step="1" value="0" class="w-full">
+            </div>
+
+            <!-- Position Y -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="posYRange">Kedudukan Atas / Bawah (Y)</label>
+                <span id="posYVal" class="text-slate-500">0</span>
+              </div>
+              <input type="range" id="posYRange" min="-200" max="200" step="1" value="0" class="w-full">
+            </div>
+
+            <!-- Brightness -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="brightnessRange">Kecerahan (Brightness)</label>
+                <span id="brightnessVal" class="text-slate-500">100%</span>
+              </div>
+              <input type="range" id="brightnessRange" min="50" max="150" step="1" value="100" class="w-full">
+            </div>
+
+            <!-- Contrast -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="contrastRange">Kontras (Contrast)</label>
+                <span id="contrastVal" class="text-slate-500">100%</span>
+              </div>
+              <input type="range" id="contrastRange" min="50" max="150" step="1" value="100" class="w-full">
+            </div>
+
+            <!-- Saturation -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <label for="saturationRange">Ketepuan Warna (Saturation)</label>
+                <span id="saturationVal" class="text-slate-500">100%</span>
+              </div>
+              <input type="range" id="saturationRange" min="0" max="200" step="1" value="100" class="w-full">
+            </div>
+
+            <!-- Background Fill Color -->
+            <div>
+              <div class="flex justify-between text-xs font-medium text-slate-700 mb-1.5">
+                <span>Warna Latar Bingkai</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="setBgColor('#007BFF')" class="w-7 h-7 rounded-full border-2 border-white ring-2 ring-[#007BFF] bg-[#007BFF] cursor-pointer" title="Biru Pasport Malaysia (#007BFF)"></button>
+                <button type="button" onclick="setBgColor('#FFFFFF')" class="w-7 h-7 rounded-full border border-slate-300 bg-white cursor-pointer" title="Putih"></button>
+                <button type="button" onclick="setBgColor('#1e3a8a')" class="w-7 h-7 rounded-full border border-slate-300 bg-blue-900 cursor-pointer" title="Biru Gelap"></button>
+                <button type="button" onclick="setBgColor('#dc2626')" class="w-7 h-7 rounded-full border border-slate-300 bg-red-600 cursor-pointer" title="Merah"></button>
+                <input type="color" id="customBgColor" value="#007BFF" class="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent" title="Pilih warna tersuai">
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Preset, Sheet Layout, Preview & Print/Download (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+
+        <!-- Card 3: Preset Saiz & Susun Atur Helaian -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide mb-4">3. Saiz Pasport & Helaian Cetak</h2>
+
+          <!-- Passport Size Preset -->
+          <div class="mb-4">
+            <label for="presetSelect" class="block text-xs font-medium text-slate-700 mb-1.5">Preset Saiz Rasmi</label>
+            <select id="presetSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-[#007BFF] focus:ring-2 focus:ring-blue-100 outline-none">
+              <option value="my-passport" selected>Malaysia Pasport / IC / Lesen (35 × 50 mm)</option>
+              <option value="my-visa">Malaysia Visa (35 × 50 mm)</option>
+              <option value="us-visa">US Visa / Pasport (51 × 51 mm / 2×2 inci)</option>
+              <option value="sg-uk">Singapura / Schengen / UK (35 × 45 mm)</option>
+              <option value="custom">Saiz Tersuai (Custom mm)</option>
+            </select>
+          </div>
+
+          <!-- Custom Size Inputs -->
+          <div id="customSizeBox" class="hidden grid grid-cols-2 gap-3 mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <label for="customW" class="block text-xs font-medium text-slate-600 mb-1">Lebar (mm)</label>
+              <input type="number" id="customW" value="35" min="10" max="150" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm focus:border-[#007BFF] outline-none">
+            </div>
+            <div>
+              <label for="customH" class="block text-xs font-medium text-slate-600 mb-1">Tinggi (mm)</label>
+              <input type="number" id="customH" value="50" min="10" max="150" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm focus:border-[#007BFF] outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <!-- Paper Size -->
+            <div>
+              <label for="paperSelect" class="block text-xs font-medium text-slate-700 mb-1.5">Saiz Kertas</label>
+              <select id="paperSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#007BFF] outline-none">
+                <option value="A4" selected>A4 (210 × 297 mm)</option>
+                <option value="4R">4R (102 × 152 mm)</option>
+              </select>
+            </div>
+
+            <!-- Copy Count -->
+            <div>
+              <label for="copiesSelect" class="block text-xs font-medium text-slate-700 mb-1.5">Bilangan Salinan</label>
+              <select id="copiesSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#007BFF] outline-none">
+                <option value="2">2 Keping</option>
+                <option value="4" selected>4 Keping</option>
+                <option value="6">6 Keping</option>
+                <option value="8">8 Keping</option>
+                <option value="12">12 Keping</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <!-- Gap mm -->
+            <div class="flex items-center gap-2">
+              <label for="gapInput" class="text-xs font-medium text-slate-700">Jarak (Gap):</label>
+              <input type="number" id="gapInput" value="6" min="0" max="20" step="1" class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm text-center focus:border-[#007BFF] outline-none">
+              <span class="text-xs text-slate-500">mm</span>
+            </div>
+
+            <!-- Cut lines toggle -->
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" id="toggleCutLines" checked class="rounded text-[#007BFF] focus:ring-[#007BFF]">
+              <span>Garisan Potong</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Card 4: Live Print Sheet Preview & Actions -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">4. Pratonton Helaian Cetak</h2>
+            <span id="sheetInfoBadge" class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+              A4 • 4 Keping
+            </span>
+          </div>
+
+          <!-- Sheet Preview Canvas -->
+          <div class="bg-slate-200/70 rounded-xl p-4 flex items-center justify-center border border-slate-200 mb-5">
+            <canvas id="sheetPreviewCanvas" class="bg-white shadow-md rounded-[2px] max-w-full h-auto"></canvas>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col gap-2.5">
+            <button type="button" onclick="printSheet()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#007BFF] hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Cetak Terus (Saiz Tepat mm)
+            </button>
+
+            <button type="button" onclick="downloadSheet300DPI()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Muat Turun Helaian (PNG 300 DPI)
+            </button>
+
+            <button type="button" onclick="downloadSinglePhoto()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Muat Turun 1 Keping Sahaja (PNG)
+            </button>
+          </div>
+        </section>
+
+        <!-- Card 5: Printer Settings Guide -->
+        <section class="bg-blue-50/80 rounded-2xl border border-blue-200/80 p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-100 text-[#007BFF] flex items-center justify-center shrink-0 mt-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide mb-1.5">Panduan Wajib Sebelum Cetak</h3>
+              <ul class="text-xs text-slate-700 space-y-1">
+                <li>• <strong>Paper Size:</strong> Pilih <strong>A4</strong> (atau <strong>4R / 4×6</strong>).</li>
+                <li>• <strong>Scale:</strong> Wajib set <strong>100% / Default</strong> (jangan <em>Fit to page</em>).</li>
+                <li>• <strong>Margins:</strong> Pilih <strong>None</strong> supaya ukuran kekal tepat.</li>
+                <li>• <strong>Color:</strong> Tukar ke <strong>Color</strong> (bukan <em>Black & White</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Hidden Exact-Size Print Area -->
+  <div id="printArea">
+    <div id="printSheet"></div>
   </div>
 
+  <!-- Dynamic @page style tag updated by JS -->
+  <style id="dynamicPageStyle">
+    @page { size: A4 portrait; margin: 0; }
+  </style>
+
+  <script>
+    /**
+     * Application State
+     */
+    const state = {
+      image: null,
+      photoWidthMm: 35,
+      photoHeightMm: 50,
+      presetName: 'Malaysia Pasport',
+      paper: 'A4', // 'A4' (210x297) or '4R' (102x152)
+      copies: 4,
+      gapMm: 6,
+      showCutLines: true,
+      showGuide: true,
+      // Editor adjustments
+      zoom: 1,
+      posX: 0,
+      posY: 0,
+      rotate: 0,
+      brightness: 100,
+      contrast: 100,
+      saturation: 100,
+      bgColor: '#007BFF'
+    };
+
+    const PRESETS = {
+      'my-passport': { w: 35, h: 50, name: 'Malaysia Pasport' },
+      'my-visa': { w: 35, h: 50, name: 'Malaysia Visa' },
+      'us-visa': { w: 51, h: 51, name: 'US Visa / Pasport' },
+      'sg-uk': { w: 35, h: 45, name: 'Singapura / UK / Schengen' }
+    };
+
+    const PAPERS = {
+      'A4': { w: 210, h: 297, padding: 14 },
+      '4R': { w: 102, h: 152, padding: 6 }
+    };
+
+    // High-res constant for 300 DPI conversion (1 inch = 25.4 mm)
+    const MM_TO_PX_300DPI = 300 / 25.4;
+
+    // DOM Elements
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+    const editorContainer = document.getElementById('editorContainer');
+    const canvasFrame = document.getElementById('canvasFrame');
+    const editorCanvas = document.getElementById('editorCanvas');
+    const editorCtx = editorCanvas.getContext('2d');
+    const guideOverlay = document.getElementById('guideOverlay');
+    const sheetPreviewCanvas = document.getElementById('sheetPreviewCanvas');
+    const sheetPreviewCtx = sheetPreviewCanvas.getContext('2d');
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const content = document.getElementById('toastContent');
+      const msg = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+
+      content.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white ${
+        isError ? 'bg-red-600' : 'bg-slate-900'
+      }`;
+      icon.textContent = isError ? '⚠️' : '✓';
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /**
+     * File Upload & Drag-and-Drop
+     */
+    function openUploadDialog() {
+      fileInput.click();
+    }
+
+    dropZone.addEventListener('click', openUploadDialog);
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drop-active');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('drop-active');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drop-active');
+      const file = e.dataTransfer.files[0];
+      if (file) loadImageFile(file);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) loadImageFile(file);
+    });
+
+    function loadImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Sila pilih fail gambar yang sah (JPG, PNG, WEBP).', true);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          state.image = img;
+          // Auto-reset position/zoom nicely for new image
+          state.zoom = 1;
+          state.posX = 0;
+          state.posY = 0;
+          state.rotate = 0;
+          syncControlsToState();
+
+          dropZone.classList.add('hidden');
+          editorContainer.classList.remove('hidden');
+          updateEditorFrameSize();
+          renderAll();
+          showToast('Gambar berjaya dimuat naik!');
+        };
+        img.onerror = () => {
+          showToast('Gagal membaca fail gambar.', true);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * Update Editor Frame Aspect Ratio & Dimensions
+     */
+    function updateEditorFrameSize() {
+      const maxDisplayHeight = 360;
+      const ratio = state.photoWidthMm / state.photoHeightMm;
+      let frameH = maxDisplayHeight;
+      let frameW = frameH * ratio;
+
+      if (frameW > 360) {
+        frameW = 360;
+        frameH = frameW / ratio;
+      }
+
+      canvasFrame.style.width = `${Math.round(frameW)}px`;
+      canvasFrame.style.height = `${Math.round(frameH)}px`;
+
+      // Internal crisp canvas resolution
+      editorCanvas.width = Math.round(state.photoWidthMm * 12);
+      editorCanvas.height = Math.round(state.photoHeightMm * 12);
+
+      document.getElementById('activeSizeBadge').textContent =
+        `${state.presetName}: ${state.photoWidthMm} × ${state.photoHeightMm} mm`;
+    }
+
+    /**
+     * Render single photo onto any given 2D context
+     */
+    function drawSinglePhoto(ctx, width, height) {
+      // Fill background color
+      ctx.save();
+      ctx.fillStyle = state.bgColor;
+      ctx.fillRect(0, 0, width, height);
+
+      if (!state.image) {
+        // Placeholder visual when no photo uploaded yet
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        const cx = width / 2;
+        const headR = Math.min(width, height) * 0.16;
+        ctx.beginPath();
+        ctx.arc(cx, height * 0.4, headR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(cx, height * 0.88, width * 0.34, height * 0.28, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      // Apply filters
+      ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturation}%)`;
+
+      // Calculate base cover scale
+      const imgRatio = state.image.width / state.image.height;
+      const boxRatio = width / height;
+      let drawW, drawH;
+
+      if (imgRatio > boxRatio) {
+        drawH = height;
+        drawW = height * imgRatio;
+      } else {
+        drawW = width;
+        drawH = width / imgRatio;
+      }
+
+      // Transform from center with normalized X/Y offset
+      const offsetX = (state.posX / 200) * (width * 0.5);
+      const offsetY = (state.posY / 200) * (height * 0.5);
+
+      ctx.translate(width / 2 + offsetX, height / 2 + offsetY);
+      ctx.rotate((state.rotate * Math.PI) / 180);
+      ctx.scale(state.zoom, state.zoom);
+
+      ctx.drawImage(state.image, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
+    }
+
+    /**
+     * Render Editor Canvas + Sheet Preview Canvas
+     */
+    function renderAll() {
+      drawSinglePhoto(editorCtx, editorCanvas.width, editorCanvas.height);
+      renderSheetPreview();
+    }
+
+    /**
+     * Compute Optimal Grid Columns & Rows for Paper
+     */
+    function calculateGridLayout(paperW, paperH, padding, itemW, itemH, gap, copies) {
+      const usableW = paperW - padding * 2;
+      const maxCols = Math.max(1, Math.floor((usableW + gap) / (itemW + gap)));
+
+      let cols;
+      if (copies === 2) cols = Math.min(2, maxCols);
+      else if (copies === 4) cols = Math.min(2, maxCols);
+      else if (copies === 6) cols = Math.min(3, maxCols);
+      else if (copies === 8) cols = Math.min(4, maxCols);
+      else if (copies === 12) cols = Math.min(4, maxCols);
+      else cols = Math.min(copies, maxCols);
+
+      const rows = Math.ceil(copies / cols);
+      return { cols, rows };
+    }
+
+    /**
+     * Render Sheet Preview on Right Panel
+     */
+    function renderSheetPreview() {
+      const paper = PAPERS[state.paper];
+      const previewScale = 2.1; // visual pixels per mm in preview canvas
+      const maxPreviewW = 340;
+      const scale = Math.min(previewScale, maxPreviewW / paper.w);
+
+      sheetPreviewCanvas.width = Math.round(paper.w * scale);
+      sheetPreviewCanvas.height = Math.round(paper.h * scale);
+
+      const ctx = sheetPreviewCtx;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, sheetPreviewCanvas.width, sheetPreviewCanvas.height);
+
+      // Prepare single photo canvas
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = Math.round(state.photoWidthMm * 10);
+      tempCanvas.height = Math.round(state.photoHeightMm * 10);
+      drawSinglePhoto(tempCanvas.getContext('2d'), tempCanvas.width, tempCanvas.height);
+
+      const { cols } = calculateGridLayout(
+        paper.w, paper.h, paper.padding,
+        state.photoWidthMm, state.photoHeightMm,
+        state.gapMm, state.copies
+      );
+
+      const totalGridW = cols * state.photoWidthMm + (cols - 1) * state.gapMm;
+      const startX = Math.max(paper.padding, (paper.w - totalGridW) / 2);
+      const startY = paper.padding;
+
+      for (let i = 0; i < state.copies; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const xMm = startX + col * (state.photoWidthMm + state.gapMm);
+        const yMm = startY + row * (state.photoHeightMm + state.gapMm);
+
+        const x = xMm * scale;
+        const y = yMm * scale;
+        const w = state.photoWidthMm * scale;
+        const h = state.photoHeightMm * scale;
+
+        ctx.drawImage(tempCanvas, x, y, w, h);
+
+        if (state.showCutLines) {
+          ctx.save();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(x, y, w, h);
+          ctx.restore();
+        }
+      }
+
+      document.getElementById('sheetInfoBadge').textContent =
+        `${state.paper} • ${state.copies} Keping`;
+    }
+
+    /**
+     * Direct Exact-Size Print (mm locked via CSS @page)
+     */
+    function printSheet() {
+      if (!state.image) {
+        showToast('Sila muat naik gambar dahulu sebelum mencetak.', true);
+        return;
+      }
+
+      const paper = PAPERS[state.paper];
+      const pageStyle = document.getElementById('dynamicPageStyle');
+      if (state.paper === '4R') {
+        pageStyle.textContent = `@page { size: 102mm 152mm; margin: 0; }`;
+      } else {
+        pageStyle.textContent = `@page { size: A4 portrait; margin: 0; }`;
+      }
+
+      // Generate high-res single photo data URL
+      const singleCanvas = document.createElement('canvas');
+      singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
+      singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
+      drawSinglePhoto(singleCanvas.getContext('2d'), singleCanvas.width, singleCanvas.height);
+      const dataUrl = singleCanvas.toDataURL('image/png', 1.0);
+
+      const { cols } = calculateGridLayout(
+        paper.w, paper.h, paper.padding,
+        state.photoWidthMm, state.photoHeightMm,
+        state.gapMm, state.copies
+      );
+
+      const printSheetEl = document.getElementById('printSheet');
+      printSheetEl.style.width = `${paper.w}mm`;
+      printSheetEl.style.height = `${paper.h}mm`;
+      printSheetEl.style.padding = `${paper.padding}mm`;
+      printSheetEl.style.gridTemplateColumns = `repeat(${cols}, ${state.photoWidthMm}mm)`;
+      printSheetEl.style.gap = `${state.gapMm}mm`;
+
+      printSheetEl.innerHTML = '';
+      for (let i = 0; i < state.copies; i++) {
+        const box = document.createElement('div');
+        box.className = 'print-photo-item';
+        box.style.width = `${state.photoWidthMm}mm`;
+        box.style.height = `${state.photoHeightMm}mm`;
+        if (state.showCutLines) {
+          box.style.border = '0.25mm dashed #94a3b8';
+        }
+        const img = document.createElement('img');
+        img.src = dataUrl;
+        box.appendChild(img);
+        printSheetEl.appendChild(box);
+      }
+
+      // Trigger print after image decodes
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    /**
+     * Download Full Print Sheet at 300 DPI (PNG)
+     */
+    function downloadSheet300DPI() {
+      if (!state.image) {
+        showToast('Sila muat naik gambar dahulu sebelum memuat turun.', true);
+        return;
+      }
+
+      const paper = PAPERS[state.paper];
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = Math.round(paper.w * MM_TO_PX_300DPI);
+      exportCanvas.height = Math.round(paper.h * MM_TO_PX_300DPI);
+      const ctx = exportCanvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      const singleW = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
+      const singleH = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
+      const singleCanvas = document.createElement('canvas');
+      singleCanvas.width = singleW;
+      singleCanvas.height = singleH;
+      drawSinglePhoto(singleCanvas.getContext('2d'), singleW, singleH);
+
+      const { cols } = calculateGridLayout(
+        paper.w, paper.h, paper.padding,
+        state.photoWidthMm, state.photoHeightMm,
+        state.gapMm, state.copies
+      );
+
+      const totalGridW = cols * state.photoWidthMm + (cols - 1) * state.gapMm;
+      const startX = Math.max(paper.padding, (paper.w - totalGridW) / 2);
+      const startY = paper.padding;
+
+      for (let i = 0; i < state.copies; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const x = Math.round((startX + col * (state.photoWidthMm + state.gapMm)) * MM_TO_PX_300DPI);
+        const y = Math.round((startY + row * (state.photoHeightMm + state.gapMm)) * MM_TO_PX_300DPI);
+
+        ctx.drawImage(singleCanvas, x, y, singleW, singleH);
+
+        if (state.showCutLines) {
+          ctx.save();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([12, 8]);
+          ctx.strokeRect(x, y, singleW, singleH);
+          ctx.restore();
+        }
+      }
+
+      triggerDownload(
+        exportCanvas.toDataURL('image/png', 1.0),
+        `Helaian-Pasport-${state.paper}-${state.photoWidthMm}x${state.photoHeightMm}mm-300DPI.png`
+      );
+      showToast('Helaian 300 DPI berjaya dimuat turun!');
+    }
+
+    /**
+     * Download Single Passport Photo (PNG 300 DPI)
+     */
+    function downloadSinglePhoto() {
+      if (!state.image) {
+        showToast('Sila muat naik gambar dahulu.', true);
+        return;
+      }
+
+      const singleCanvas = document.createElement('canvas');
+      singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
+      singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
+      drawSinglePhoto(singleCanvas.getContext('2d'), singleCanvas.width, singleCanvas.height);
+
+      triggerDownload(
+        singleCanvas.toDataURL('image/png', 1.0),
+        `Foto-Pasport-${state.photoWidthMm}x${state.photoHeightMm}mm.png`
+      );
+      showToast('1 keping foto pasport berjaya dimuat turun!');
+    }
+
+    function triggerDownload(dataUrl, filename) {
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /**
+     * Drag directly on canvas (Mouse & Touch)
+     */
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startPosX = 0;
+    let startPosY = 0;
+
+    function startDrag(clientX, clientY) {
+      if (!state.image) return;
+      isDragging = true;
+      dragStartX = clientX;
+      dragStartY = clientY;
+      startPosX = state.posX;
+      startPosY = state.posY;
+    }
+
+    function moveDrag(clientX, clientY) {
+      if (!isDragging) return;
+      const dx = clientX - dragStartX;
+      const dy = clientY - dragStartY;
+      state.posX = Math.max(-200, Math.min(200, Math.round(startPosX + dx * 1.2)));
+      state.posY = Math.max(-200, Math.min(200, Math.round(startPosY + dy * 1.2)));
+      syncControlsToState();
+      renderAll();
+    }
+
+    function endDrag() {
+      isDragging = false;
+    }
+
+    canvasFrame.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', endDrag);
+
+    canvasFrame.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    canvasFrame.addEventListener('touchmove', (e) => {
+      if (isDragging && e.touches.length === 1) {
+        e.preventDefault();
+        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    canvasFrame.addEventListener('touchend', endDrag);
+
+    /**
+     * Controls Event Listeners
+     */
+    function syncControlsToState() {
+      document.getElementById('zoomRange').value = state.zoom;
+      document.getElementById('zoomVal').textContent = `${Math.round(state.zoom * 100)}%`;
+
+      document.getElementById('rotateRange').value = state.rotate;
+      document.getElementById('rotateVal').textContent = `${state.rotate}°`;
+
+      document.getElementById('posXRange').value = state.posX;
+      document.getElementById('posXVal').textContent = state.posX;
+
+      document.getElementById('posYRange').value = state.posY;
+      document.getElementById('posYVal').textContent = state.posY;
+
+      document.getElementById('brightnessRange').value = state.brightness;
+      document.getElementById('brightnessVal').textContent = `${state.brightness}%`;
+
+      document.getElementById('contrastRange').value = state.contrast;
+      document.getElementById('contrastVal').textContent = `${state.contrast}%`;
+
+      document.getElementById('saturationRange').value = state.saturation;
+      document.getElementById('saturationVal').textContent = `${state.saturation}%`;
+
+      document.getElementById('customBgColor').value = state.bgColor;
+    }
+
+    function bindRange(id, key, formatter) {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state[key] = parseFloat(e.target.value);
+        document.getElementById(id.replace('Range', 'Val')).textContent = formatter(state[key]);
+        renderAll();
+      });
+    }
+
+    bindRange('zoomRange', 'zoom', v => `${Math.round(v * 100)}%`);
+    bindRange('rotateRange', 'rotate', v => `${v}°`);
+    bindRange('posXRange', 'posX', v => `${v}`);
+    bindRange('posYRange', 'posY', v => `${v}`);
+    bindRange('brightnessRange', 'brightness', v => `${v}%`);
+    bindRange('contrastRange', 'contrast', v => `${v}%`);
+    bindRange('saturationRange', 'saturation', v => `${v}%`);
+
+    function rotate90() {
+      state.rotate = ((state.rotate + 90 + 180) % 360) - 180;
+      syncControlsToState();
+      renderAll();
+    }
+
+    function setBgColor(hex) {
+      state.bgColor = hex;
+      document.getElementById('customBgColor').value = hex;
+      renderAll();
+    }
+
+    document.getElementById('customBgColor').addEventListener('input', (e) => {
+      state.bgColor = e.target.value;
+      renderAll();
+    });
+
+    function resetAdjustments() {
+      state.zoom = 1;
+      state.posX = 0;
+      state.posY = 0;
+      state.rotate = 0;
+      state.brightness = 100;
+      state.contrast = 100;
+      state.saturation = 100;
+      syncControlsToState();
+      renderAll();
+      showToast('Pelarasan gambar ditetapkan semula.');
+    }
+
+    document.getElementById('toggleGuide').addEventListener('change', (e) => {
+      state.showGuide = e.target.checked;
+      guideOverlay.style.display = state.showGuide ? 'block' : 'none';
+    });
+
+    document.getElementById('presetSelect').addEventListener('change', (e) => {
+      const val = e.target.value;
+      const customBox = document.getElementById('customSizeBox');
+
+      if (val === 'custom') {
+        customBox.classList.remove('hidden');
+        state.presetName = 'Saiz Tersuai';
+        state.photoWidthMm = Math.max(10, parseFloat(document.getElementById('customW').value) || 35);
+        state.photoHeightMm = Math.max(10, parseFloat(document.getElementById('customH').value) || 50);
+      } else {
+        customBox.classList.add('hidden');
+        state.presetName = PRESETS[val].name;
+        state.photoWidthMm = PRESETS[val].w;
+        state.photoHeightMm = PRESETS[val].h;
+      }
+
+      updateEditorFrameSize();
+      renderAll();
+    });
+
+    document.getElementById('customW').addEventListener('input', (e) => {
+      state.photoWidthMm = Math.max(10, Math.min(150, parseFloat(e.target.value) || 35));
+      updateEditorFrameSize();
+      renderAll();
+    });
+
+    document.getElementById('customH').addEventListener('input', (e) => {
+      state.photoHeightMm = Math.max(10, Math.min(150, parseFloat(e.target.value) || 50));
+      updateEditorFrameSize();
+      renderAll();
+    });
+
+    document.getElementById('paperSelect').addEventListener('change', (e) => {
+      state.paper = e.target.value;
+      renderSheetPreview();
+    });
+
+    document.getElementById('copiesSelect').addEventListener('change', (e) => {
+      state.copies = parseInt(e.target.value, 10);
+      renderSheetPreview();
+    });
+
+    document.getElementById('gapInput').addEventListener('input', (e) => {
+      state.gapMm = Math.max(0, Math.min(20, parseFloat(e.target.value) || 0));
+      renderSheetPreview();
+    });
+
+    document.getElementById('toggleCutLines').addEventListener('change', (e) => {
+      state.showCutLines = e.target.checked;
+      renderSheetPreview();
+    });
+
+    // Initialize default view on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateEditorFrameSize();
+      renderSheetPreview();
+    });
+  </script>
 </body>
 </html>
