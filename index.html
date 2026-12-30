@@ -23,7 +23,6 @@
       color: var(--ink);
     }
 
-    /* Custom Range Slider - Template Style */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -56,10 +55,7 @@
       border: 1px solid #c5d0de;
     }
 
-    /* Print Styles - Exact Physical Millimeter Lock */
-    #printArea {
-      display: none;
-    }
+    #printArea { display: none; }
 
     @media print {
       @page { margin: 0; }
@@ -87,6 +83,20 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- DevTools Guard Overlay -->
+  <div id="guardOverlay" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#0a194f] text-white p-6 text-center no-print">
+    <div class="max-w-md rounded-xl border border-white/20 bg-white/10 p-6">
+      <div class="text-xs uppercase tracking-widest text-[#4f93e6] font-bold mb-2">Perlindungan Aktif</div>
+      <h2 class="text-lg font-extrabold mb-2">Akses Kod Sumber Dihadkan</h2>
+      <p class="text-xs text-blue-100 leading-relaxed mb-4">
+        Tutup panel pembangun (DevTools) untuk meneruskan penggunaan Portal Foto Pasport.
+      </p>
+      <button type="button" onclick="location.reload()" class="px-4 py-2 rounded-lg bg-white text-[#0a194f] text-xs font-bold cursor-pointer">
+        Muat Semula Halaman
+      </button>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden no-print">
     <div id="toastContent" class="flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-xl text-sm font-semibold bg-[#0a194f] text-white border border-white/15">
@@ -95,12 +105,11 @@
     </div>
   </div>
 
-  <!-- Topbar (Portal Style) -->
+  <!-- Topbar -->
   <header class="bg-[#0a194f] text-white sticky top-0 z-30 border-b border-[#1b317a] no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-[#4f93e6] text-white flex items-center justify-center shrink-0">
-          <!-- Passport/Doc icon -->
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
@@ -111,14 +120,12 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="openUploadDialog()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-[#0a194f] hover:bg-blue-50 text-xs sm:text-sm font-bold transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Muat Naik Foto</span>
-        </button>
-      </div>
+      <button type="button" onclick="openUploadDialog()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-[#0a194f] hover:bg-blue-50 text-xs sm:text-sm font-bold transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        <span>Muat Naik Foto</span>
+      </button>
     </div>
   </header>
 
@@ -127,18 +134,13 @@
     <input type="file" id="fileInput" accept="image/*" class="hidden">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- LEFT: Service Cards + Editor + Adjustments (7 cols) -->
       <div class="lg:col-span-7 flex flex-col gap-5">
-
-        <!-- Template-inspired Status Strip (3 cards like reference) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="rounded-xl bg-[#4b657b] text-white p-4 shadow-sm border border-slate-600/30">
             <div class="text-[11px] uppercase tracking-wider text-slate-200 font-semibold">Format Aktif</div>
             <div id="stripSize" class="text-base font-extrabold mt-1">35 × 50 mm</div>
             <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px] text-slate-200">
-              <span>Malaysia Pasport</span>
-              <span>↗</span>
+              <span>Malaysia Pasport</span><span>↗</span>
             </div>
           </div>
 
@@ -146,8 +148,7 @@
             <div class="text-[11px] uppercase tracking-wider text-blue-100 font-semibold">Helaian Cetak</div>
             <div id="stripPaper" class="text-base font-extrabold mt-1">A4 • 4 Keping</div>
             <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] text-blue-50">
-              <span>Skala 100%</span>
-              <span>↗</span>
+              <span>Skala 100%</span><span>↗</span>
             </div>
           </div>
 
@@ -155,13 +156,11 @@
             <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Resolusi Eksport</div>
             <div class="text-base font-extrabold mt-1">300 DPI</div>
             <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-              <span>PNG / Cetak</span>
-              <span>↗</span>
+              <span>PNG / Cetak</span><span>↗</span>
             </div>
           </div>
         </div>
 
-        <!-- Editor Card -->
         <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -175,7 +174,6 @@
           </div>
 
           <div class="p-5 flex flex-col items-center">
-            <!-- Drop Zone -->
             <div id="dropZone" class="w-full max-w-md border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50 hover:border-[#4f93e6] transition cursor-pointer">
               <div class="w-12 h-12 mx-auto rounded-lg bg-[#0a194f] text-white flex items-center justify-center mb-3">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -189,12 +187,10 @@
               </button>
             </div>
 
-            <!-- Interactive Stage -->
             <div id="editorContainer" class="hidden w-full flex flex-col items-center">
               <div class="editor-stage rounded-xl p-4 sm:p-6 flex items-center justify-center w-full overflow-hidden">
                 <div id="canvasFrame" class="relative shadow-lg overflow-hidden cursor-grab active:cursor-grabbing border-2 border-[#0a194f]">
                   <canvas id="editorCanvas" class="block w-full h-full"></canvas>
-
                   <svg id="guideOverlay" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <line x1="0" y1="12" x2="100" y2="12" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
                     <line x1="50" y1="0" x2="50" y2="100" stroke="#22c55e" stroke-width="0.5" stroke-dasharray="2,2" />
@@ -218,82 +214,51 @@
             </div>
           </div>
 
-          <!-- Sliders Footer -->
           <div class="px-5 py-4 bg-slate-50 border-t border-slate-200">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-extrabold text-[#0a194f] uppercase tracking-wider">Kawalan Halus</span>
-              <button type="button" onclick="resetAdjustments()" class="text-xs font-bold text-[#4f93e6] hover:underline cursor-pointer">
-                Set Semula
-              </button>
+              <button type="button" onclick="resetAdjustments()" class="text-xs font-bold text-[#4f93e6] hover:underline cursor-pointer">Set Semula</button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="zoomRange">Zum</label>
-                  <span id="zoomVal">100%</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="zoomRange">Zum</label><span id="zoomVal">100%</span></div>
                 <input type="range" id="zoomRange" min="0.5" max="3" step="0.01" value="1" class="w-full">
               </div>
-
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="rotateRange">Putar</label>
-                  <span id="rotateVal">0°</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="rotateRange">Putar</label><span id="rotateVal">0°</span></div>
                 <div class="flex items-center gap-2">
                   <input type="range" id="rotateRange" min="-180" max="180" step="1" value="0" class="w-full">
                   <button type="button" onclick="rotate90()" class="px-2 py-1 text-xs font-bold bg-white border border-slate-300 rounded text-[#0a194f] cursor-pointer">+90°</button>
                 </div>
               </div>
-
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="posXRange">Paksi X (Kiri/Kanan)</label>
-                  <span id="posXVal">0</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="posXRange">Paksi X (Kiri/Kanan)</label><span id="posXVal">0</span></div>
                 <input type="range" id="posXRange" min="-200" max="200" step="1" value="0" class="w-full">
               </div>
-
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="posYRange">Paksi Y (Atas/Bawah)</label>
-                  <span id="posYVal">0</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="posYRange">Paksi Y (Atas/Bawah)</label><span id="posYVal">0</span></div>
                 <input type="range" id="posYRange" min="-200" max="200" step="1" value="0" class="w-full">
               </div>
-
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="brightnessRange">Kecerahan</label>
-                  <span id="brightnessVal">100%</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="brightnessRange">Kecerahan</label><span id="brightnessVal">100%</span></div>
                 <input type="range" id="brightnessRange" min="50" max="150" step="1" value="100" class="w-full">
               </div>
-
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="contrastRange">Kontras</label>
-                  <span id="contrastVal">100%</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="contrastRange">Kontras</label><span id="contrastVal">100%</span></div>
                 <input type="range" id="contrastRange" min="50" max="150" step="1" value="100" class="w-full">
               </div>
-
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                  <label for="saturationRange">Ketepuan</label>
-                  <span id="saturationVal">100%</span>
-                </div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><label for="saturationRange">Ketepuan</label><span id="saturationVal">100%</span></div>
                 <input type="range" id="saturationRange" min="0" max="200" step="1" value="100" class="w-full">
               </div>
-
               <div>
                 <div class="text-xs font-semibold text-slate-700 mb-1">Warna Latar Bingkai</div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="setBgColor('#007BFF')" class="w-6 h-6 rounded border border-slate-300 bg-[#007BFF] cursor-pointer" title="Biru"></button>
-                  <button type="button" onclick="setBgColor('#FFFFFF')" class="w-6 h-6 rounded border border-slate-300 bg-white cursor-pointer" title="Putih"></button>
-                  <button type="button" onclick="setBgColor('#0a194f')" class="w-6 h-6 rounded border border-slate-300 bg-[#0a194f] cursor-pointer" title="Navy"></button>
-                  <button type="button" onclick="setBgColor('#dc2626')" class="w-6 h-6 rounded border border-slate-300 bg-red-600 cursor-pointer" title="Merah"></button>
+                  <button type="button" onclick="setBgColor('#007BFF')" class="w-6 h-6 rounded border border-slate-300 bg-[#007BFF] cursor-pointer"></button>
+                  <button type="button" onclick="setBgColor('#FFFFFF')" class="w-6 h-6 rounded border border-slate-300 bg-white cursor-pointer"></button>
+                  <button type="button" onclick="setBgColor('#0a194f')" class="w-6 h-6 rounded border border-slate-300 bg-[#0a194f] cursor-pointer"></button>
+                  <button type="button" onclick="setBgColor('#dc2626')" class="w-6 h-6 rounded border border-slate-300 bg-red-600 cursor-pointer"></button>
                   <input type="color" id="customBgColor" value="#007BFF" class="w-6 h-6 rounded cursor-pointer border-0 p-0 bg-transparent">
                 </div>
               </div>
@@ -302,10 +267,7 @@
         </section>
       </div>
 
-      <!-- RIGHT: Dark Navy Spec Box + Sheet Preview + Actions (5 cols) -->
       <div class="lg:col-span-5 flex flex-col gap-5">
-
-        <!-- Dark Navy Spec Card (inspired by reference card) -->
         <section class="rounded-xl bg-[#0a194f] text-white p-5 shadow-md border border-[#1b317a]">
           <div class="text-xs uppercase tracking-wider text-blue-200 font-bold">Spesifikasi Dokumen</div>
           <h2 class="text-lg font-extrabold mt-0.5">Tetapan Saiz & Kertas</h2>
@@ -323,14 +285,8 @@
             </div>
 
             <div id="customSizeBox" class="hidden grid grid-cols-2 gap-3 p-3 rounded-lg bg-white/10 border border-white/15">
-              <div>
-                <label for="customW" class="block text-[11px] font-semibold text-blue-100 mb-1">Lebar (mm)</label>
-                <input type="number" id="customW" value="35" min="10" max="150" class="w-full rounded bg-white text-[#0a194f] px-2.5 py-1.5 text-sm font-bold outline-none">
-              </div>
-              <div>
-                <label for="customH" class="block text-[11px] font-semibold text-blue-100 mb-1">Tinggi (mm)</label>
-                <input type="number" id="customH" value="50" min="10" max="150" class="w-full rounded bg-white text-[#0a194f] px-2.5 py-1.5 text-sm font-bold outline-none">
-              </div>
+              <div><label for="customW" class="block text-[11px] font-semibold text-blue-100 mb-1">Lebar (mm)</label><input type="number" id="customW" value="35" min="10" max="150" class="w-full rounded bg-white text-[#0a194f] px-2.5 py-1.5 text-sm font-bold outline-none"></div>
+              <div><label for="customH" class="block text-[11px] font-semibold text-blue-100 mb-1">Tinggi (mm)</label><input type="number" id="customH" value="50" min="10" max="150" class="w-full rounded bg-white text-[#0a194f] px-2.5 py-1.5 text-sm font-bold outline-none"></div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -367,13 +323,10 @@
           </div>
         </section>
 
-        <!-- Sheet Preview & Output Actions -->
         <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-extrabold text-[#0a194f] uppercase tracking-wider">Pratonton Helaian</h2>
-            <span id="sheetInfoBadge" class="text-xs font-bold text-[#4b657b] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">
-              A4 • 4 Keping
-            </span>
+            <span id="sheetInfoBadge" class="text-xs font-bold text-[#4b657b] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">A4 • 4 Keping</span>
           </div>
 
           <div class="bg-[#dce3ec] rounded-lg p-4 flex items-center justify-center border border-slate-300 mb-4">
@@ -381,19 +334,12 @@
           </div>
 
           <div class="flex flex-col gap-2">
-            <button type="button" onclick="openDonateModal('print')" class="w-full py-3 px-4 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white text-sm font-bold transition cursor-pointer">
-              Cetak Terus (Saiz Tepat mm)
-            </button>
-            <button type="button" onclick="openDonateModal('sheet')" class="w-full py-2.5 px-4 rounded-lg bg-[#4f93e6] hover:bg-[#3b82d6] text-white text-sm font-bold transition cursor-pointer">
-              Muat Turun Helaian (PNG 300 DPI)
-            </button>
-            <button type="button" onclick="openDonateModal('single')" class="w-full py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0a194f] border border-slate-300 text-sm font-bold transition cursor-pointer">
-              Muat Turun 1 Keping (PNG)
-            </button>
+            <button type="button" onclick="openDonateModal('print')" class="w-full py-3 px-4 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white text-sm font-bold transition cursor-pointer">Cetak Terus (Saiz Tepat mm)</button>
+            <button type="button" onclick="openDonateModal('sheet')" class="w-full py-2.5 px-4 rounded-lg bg-[#4f93e6] hover:bg-[#3b82d6] text-white text-sm font-bold transition cursor-pointer">Muat Turun Helaian (PNG 300 DPI)</button>
+            <button type="button" onclick="openDonateModal('single')" class="w-full py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0a194f] border border-slate-300 text-sm font-bold transition cursor-pointer">Muat Turun 1 Keping (PNG)</button>
           </div>
         </section>
 
-        <!-- Printer Check Note -->
         <section class="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600">
           <div class="font-extrabold text-[#0a194f] uppercase tracking-wider mb-1.5">Semakan Pencetak</div>
           <div class="grid grid-cols-2 gap-1.5">
@@ -407,7 +353,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="bg-[#0a194f] text-blue-200 py-3.5 text-center text-xs no-print">
     Portal Foto Pasport &bull; Disusun oleh <span class="text-white font-bold">@JnolAi</span>
   </footer>
@@ -421,65 +366,75 @@
           <h3 class="text-base font-extrabold">Terima Kasih Menggunakan Alat Ini</h3>
         </div>
         <button type="button" onclick="closeDonateModal()" class="text-blue-200 hover:text-white cursor-pointer" title="Tutup">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
       <div class="p-6 text-center">
-        <p class="text-sm text-slate-700 leading-relaxed mb-3">
-          Alat ini percuma untuk anda. Jika ia membantu menjimatkan masa dan kos kedai gambar, sumbangan ikhlas anda amat dihargai.
-        </p>
-        <p class="text-xs text-slate-500 italic mb-4">
-          “Setiap sumbangan — walau sekecil secawan kopi — jadi pembakar semangat untuk saya membina lebih banyak aplikasi berguna pada masa depan.”
-        </p>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">Alat ini percuma untuk anda. Jika ia membantu menjimatkan masa dan kos kedai gambar, sumbangan ikhlas anda amat dihargai.</p>
+        <p class="text-xs text-slate-500 italic mb-4">“Setiap sumbangan — walau sekecil secawan kopi — jadi pembakar semangat untuk saya membina lebih banyak aplikasi berguna pada masa depan.”</p>
 
         <div class="bg-slate-50 border border-slate-300 rounded-xl p-4 inline-flex flex-col items-center mb-5">
-          <img id="qrImage"
-               src="./QR.jpeg?v=1"
-               alt="QR Derma DuitNow / TNG"
-               onerror="this.onerror=null; this.src='https://via.placeholder.com/180x180.png?text=QR+Tidak+Dijumpai';"
-               class="w-44 h-44 object-contain rounded-lg bg-white p-1.5 border border-slate-200">
+          <img id="qrImage" src="./QR.jpeg?v=1" alt="QR Derma DuitNow / TNG" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x180.png?text=QR+Tidak+Dijumpai';" class="w-44 h-44 object-contain rounded-lg bg-white p-1.5 border border-slate-200">
           <span class="mt-2.5 text-xs font-bold text-[#0a194f]">Imbas DuitNow / Touch 'n Go eWallet</span>
           <span class="text-[11px] text-slate-500">Sokongan Pembangunan @JnolAi</span>
         </div>
 
         <div class="flex flex-col gap-2">
-          <button type="button" id="proceedActionBtn" onclick="executePendingAction()" class="w-full py-3 px-4 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white font-bold text-sm transition cursor-pointer">
-            Teruskan Muat Turun / Cetak
-          </button>
-          <button type="button" onclick="closeDonateModal()" class="w-full py-2 px-4 rounded-lg text-slate-500 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">
-            Kembali ke Penyunting
-          </button>
+          <button type="button" id="proceedActionBtn" onclick="executePendingAction()" class="w-full py-3 px-4 rounded-lg bg-[#0a194f] hover:bg-[#13297a] text-white font-bold text-sm transition cursor-pointer">Teruskan Muat Turun / Cetak</button>
+          <button type="button" onclick="closeDonateModal()" class="w-full py-2 px-4 rounded-lg text-slate-500 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">Kembali ke Penyunting</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Hidden Exact-Size Print Area -->
   <div id="printArea"><div id="printSheet"></div></div>
   <style id="dynamicPageStyle">@page { size: A4 portrait; margin: 0; }</style>
 
   <script>
+    /* Perlindungan Source Code Asas (Client-Side) */
+    (function protectClient() {
+      const overlay = document.getElementById('guardOverlay');
+
+      document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        if (typeof showToast === 'function') showToast('Klik kanan dinyahaktifkan.', true);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const blocked =
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) ||
+          (e.ctrlKey && ['u', 's', 'p'].includes(key)) ||
+          (e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key)) ||
+          (e.metaKey && ['u', 's'].includes(key));
+
+        if (blocked && key !== 'p') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof showToast === 'function') showToast('Pintasan kod sumber disekat.', true);
+        }
+      }, true);
+
+      function checkDevTools() {
+        const threshold = 160;
+        const widthDiff = window.outerWidth - window.innerWidth > threshold;
+        const heightDiff = window.outerHeight - window.innerHeight > threshold;
+        if (widthDiff || heightDiff) {
+          overlay.classList.remove('hidden');
+          overlay.classList.add('flex');
+        }
+      }
+
+      window.addEventListener('resize', checkDevTools);
+      setInterval(checkDevTools, 1200);
+    })();
+
     const state = {
-      image: null,
-      photoWidthMm: 35,
-      photoHeightMm: 50,
-      presetName: 'Malaysia Pasport',
-      paper: 'A4',
-      copies: 4,
-      gapMm: 6,
-      showCutLines: true,
-      showGuide: true,
-      zoom: 1,
-      posX: 0,
-      posY: 0,
-      rotate: 0,
-      brightness: 100,
-      contrast: 100,
-      saturation: 100,
-      bgColor: '#007BFF'
+      image: null, photoWidthMm: 35, photoHeightMm: 50, presetName: 'Malaysia Pasport',
+      paper: 'A4', copies: 4, gapMm: 6, showCutLines: true, showGuide: true,
+      zoom: 1, posX: 0, posY: 0, rotate: 0, brightness: 100, contrast: 100, saturation: 100, bgColor: '#007BFF'
     };
 
     const PRESETS = {
@@ -489,11 +444,7 @@
       'sg-uk': { w: 35, h: 45, name: 'Singapura / UK / Schengen' }
     };
 
-    const PAPERS = {
-      'A4': { w: 210, h: 297, padding: 14 },
-      '4R': { w: 102, h: 152, padding: 6 }
-    };
-
+    const PAPERS = { 'A4': { w: 210, h: 297, padding: 14 }, '4R': { w: 102, h: 152, padding: 6 } };
     const MM_TO_PX_300DPI = 300 / 25.4;
     let pendingAction = null;
 
@@ -513,9 +464,7 @@
     function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
       const content = document.getElementById('toastContent');
-      content.className = `flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-xl text-sm font-semibold text-white ${
-        isError ? 'bg-red-700' : 'bg-[#0a194f] border border-white/15'
-      }`;
+      content.className = `flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-xl text-sm font-semibold text-white ${isError ? 'bg-red-700' : 'bg-[#0a194f] border border-white/15'}`;
       document.getElementById('toastIcon').textContent = isError ? '!' : '✓';
       document.getElementById('toastMessage').textContent = message;
       toast.classList.remove('hidden');
@@ -529,39 +478,20 @@
         return;
       }
       pendingAction = action;
-      proceedActionBtn.textContent =
-        action === 'print' ? 'Teruskan untuk Cetak' :
-        action === 'sheet' ? 'Teruskan Muat Turun Helaian (300 DPI)' :
-        'Teruskan Muat Turun 1 Keping';
+      proceedActionBtn.textContent = action === 'print' ? 'Teruskan untuk Cetak' : action === 'sheet' ? 'Teruskan Muat Turun Helaian (300 DPI)' : 'Teruskan Muat Turun 1 Keping';
       donateModal.classList.remove('hidden');
       donateModal.classList.add('flex');
     }
 
-    function closeDonateModal() {
-      donateModal.classList.add('hidden');
-      donateModal.classList.remove('flex');
-      pendingAction = null;
-    }
-
-    function executePendingAction() {
-      const action = pendingAction;
-      closeDonateModal();
-      if (action === 'print') printSheet();
-      else if (action === 'sheet') downloadSheet300DPI();
-      else if (action === 'single') downloadSinglePhoto();
-    }
-
+    function closeDonateModal() { donateModal.classList.add('hidden'); donateModal.classList.remove('flex'); pendingAction = null; }
+    function executePendingAction() { const a = pendingAction; closeDonateModal(); if (a === 'print') printSheet(); else if (a === 'sheet') downloadSheet300DPI(); else if (a === 'single') downloadSinglePhoto(); }
     donateModal.addEventListener('click', (e) => { if (e.target === donateModal) closeDonateModal(); });
 
     function openUploadDialog() { fileInput.click(); }
     dropZone.addEventListener('click', openUploadDialog);
     dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drop-active'); });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-active'));
-    dropZone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropZone.classList.remove('drop-active');
-      if (e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
-    });
+    dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('drop-active'); if (e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]); });
     fileInput.addEventListener('change', (e) => { if (e.target.files[0]) loadImageFile(e.target.files[0]); });
 
     function loadImageFile(file) {
@@ -570,14 +500,9 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          state.image = img;
-          state.zoom = 1; state.posX = 0; state.posY = 0; state.rotate = 0;
-          syncControlsToState();
-          dropZone.classList.add('hidden');
-          editorContainer.classList.remove('hidden');
-          updateEditorFrameSize();
-          renderAll();
-          showToast('Gambar berjaya dimuat naik.');
+          state.image = img; state.zoom = 1; state.posX = 0; state.posY = 0; state.rotate = 0;
+          syncControlsToState(); dropZone.classList.add('hidden'); editorContainer.classList.remove('hidden');
+          updateEditorFrameSize(); renderAll(); showToast('Gambar berjaya dimuat naik.');
         };
         img.onerror = () => showToast('Gagal membaca fail gambar.', true);
         img.src = ev.target.result;
@@ -586,180 +511,105 @@
     }
 
     function updateEditorFrameSize() {
-      const maxH = 340;
-      const ratio = state.photoWidthMm / state.photoHeightMm;
+      const maxH = 340, ratio = state.photoWidthMm / state.photoHeightMm;
       let frameH = maxH, frameW = frameH * ratio;
       if (frameW > 340) { frameW = 340; frameH = frameW / ratio; }
-      canvasFrame.style.width = `${Math.round(frameW)}px`;
-      canvasFrame.style.height = `${Math.round(frameH)}px`;
-      editorCanvas.width = Math.round(state.photoWidthMm * 12);
-      editorCanvas.height = Math.round(state.photoHeightMm * 12);
-
+      canvasFrame.style.width = `${Math.round(frameW)}px`; canvasFrame.style.height = `${Math.round(frameH)}px`;
+      editorCanvas.width = Math.round(state.photoWidthMm * 12); editorCanvas.height = Math.round(state.photoHeightMm * 12);
       document.getElementById('activeSizeBadge').textContent = `${state.presetName}: ${state.photoWidthMm} × ${state.photoHeightMm} mm`;
       document.getElementById('stripSize').textContent = `${state.photoWidthMm} × ${state.photoHeightMm} mm`;
     }
 
     function drawSinglePhoto(ctx, width, height) {
-      ctx.save();
-      ctx.fillStyle = state.bgColor;
-      ctx.fillRect(0, 0, width, height);
+      ctx.save(); ctx.fillStyle = state.bgColor; ctx.fillRect(0, 0, width, height);
       if (!state.image) { ctx.restore(); return; }
-
       ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturation}%)`;
-      const imgRatio = state.image.width / state.image.height;
-      const boxRatio = width / height;
+      const imgRatio = state.image.width / state.image.height, boxRatio = width / height;
       let drawW, drawH;
-      if (imgRatio > boxRatio) { drawH = height; drawW = height * imgRatio; }
-      else { drawW = width; drawH = width / imgRatio; }
-
-      const offsetX = (state.posX / 200) * (width * 0.5);
-      const offsetY = (state.posY / 200) * (height * 0.5);
+      if (imgRatio > boxRatio) { drawH = height; drawW = height * imgRatio; } else { drawW = width; drawH = width / imgRatio; }
+      const offsetX = (state.posX / 200) * (width * 0.5), offsetY = (state.posY / 200) * (height * 0.5);
       ctx.translate(width / 2 + offsetX, height / 2 + offsetY);
-      ctx.rotate((state.rotate * Math.PI) / 180);
-      ctx.scale(state.zoom, state.zoom);
-      ctx.drawImage(state.image, -drawW / 2, -drawH / 2, drawW, drawH);
-      ctx.restore();
+      ctx.rotate((state.rotate * Math.PI) / 180); ctx.scale(state.zoom, state.zoom);
+      ctx.drawImage(state.image, -drawW / 2, -drawH / 2, drawW, drawH); ctx.restore();
     }
 
-    function renderAll() {
-      drawSinglePhoto(editorCtx, editorCanvas.width, editorCanvas.height);
-      renderSheetPreview();
-    }
+    function renderAll() { drawSinglePhoto(editorCtx, editorCanvas.width, editorCanvas.height); renderSheetPreview(); }
 
     function calculateGridLayout(paperW, paperH, padding, itemW, itemH, gap, copies) {
       const usableW = paperW - padding * 2;
       const maxCols = Math.max(1, Math.floor((usableW + gap) / (itemW + gap)));
-      let cols = copies === 2 || copies === 4 ? Math.min(2, maxCols) :
-                 copies === 6 ? Math.min(3, maxCols) :
-                 copies === 8 || copies === 12 ? Math.min(4, maxCols) : Math.min(copies, maxCols);
+      let cols = copies === 2 || copies === 4 ? Math.min(2, maxCols) : copies === 6 ? Math.min(3, maxCols) : copies === 8 || copies === 12 ? Math.min(4, maxCols) : Math.min(copies, maxCols);
       return { cols, rows: Math.ceil(copies / cols) };
     }
 
     function renderSheetPreview() {
-      const paper = PAPERS[state.paper];
-      const scale = Math.min(2.1, 320 / paper.w);
-      sheetPreviewCanvas.width = Math.round(paper.w * scale);
-      sheetPreviewCanvas.height = Math.round(paper.h * scale);
-
-      const ctx = sheetPreviewCtx;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, sheetPreviewCanvas.width, sheetPreviewCanvas.height);
-
-      const tempCanvas = document.createElement('canvas');
-      tempCanvas.width = Math.round(state.photoWidthMm * 10);
-      tempCanvas.height = Math.round(state.photoHeightMm * 10);
+      const paper = PAPERS[state.paper], scale = Math.min(2.1, 320 / paper.w);
+      sheetPreviewCanvas.width = Math.round(paper.w * scale); sheetPreviewCanvas.height = Math.round(paper.h * scale);
+      const ctx = sheetPreviewCtx; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, sheetPreviewCanvas.width, sheetPreviewCanvas.height);
+      const tempCanvas = document.createElement('canvas'); tempCanvas.width = Math.round(state.photoWidthMm * 10); tempCanvas.height = Math.round(state.photoHeightMm * 10);
       drawSinglePhoto(tempCanvas.getContext('2d'), tempCanvas.width, tempCanvas.height);
-
       const { cols } = calculateGridLayout(paper.w, paper.h, paper.padding, state.photoWidthMm, state.photoHeightMm, state.gapMm, state.copies);
-      const totalGridW = cols * state.photoWidthMm + (cols - 1) * state.gapMm;
-      const startX = Math.max(paper.padding, (paper.w - totalGridW) / 2);
-
+      const totalGridW = cols * state.photoWidthMm + (cols - 1) * state.gapMm, startX = Math.max(paper.padding, (paper.w - totalGridW) / 2);
       for (let i = 0; i < state.copies; i++) {
         const col = i % cols, row = Math.floor(i / cols);
-        const x = (startX + col * (state.photoWidthMm + state.gapMm)) * scale;
-        const y = (paper.padding + row * (state.photoHeightMm + state.gapMm)) * scale;
+        const x = (startX + col * (state.photoWidthMm + state.gapMm)) * scale, y = (paper.padding + row * (state.photoHeightMm + state.gapMm)) * scale;
         const w = state.photoWidthMm * scale, h = state.photoHeightMm * scale;
         ctx.drawImage(tempCanvas, x, y, w, h);
-        if (state.showCutLines) {
-          ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
-          ctx.strokeRect(x, y, w, h); ctx.restore();
-        }
+        if (state.showCutLines) { ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.strokeRect(x, y, w, h); ctx.restore(); }
       }
-
       document.getElementById('sheetInfoBadge').textContent = `${state.paper} • ${state.copies} Keping`;
       document.getElementById('stripPaper').textContent = `${state.paper} • ${state.copies} Keping`;
     }
 
     function printSheet() {
       const paper = PAPERS[state.paper];
-      document.getElementById('dynamicPageStyle').textContent =
-        state.paper === '4R' ? `@page { size: 102mm 152mm; margin: 0; }` : `@page { size: A4 portrait; margin: 0; }`;
-
-      const singleCanvas = document.createElement('canvas');
-      singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
-      singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
+      document.getElementById('dynamicPageStyle').textContent = state.paper === '4R' ? `@page { size: 102mm 152mm; margin: 0; }` : `@page { size: A4 portrait; margin: 0; }`;
+      const singleCanvas = document.createElement('canvas'); singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI); singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
       drawSinglePhoto(singleCanvas.getContext('2d'), singleCanvas.width, singleCanvas.height);
       const dataUrl = singleCanvas.toDataURL('image/png', 1.0);
-
       const { cols } = calculateGridLayout(paper.w, paper.h, paper.padding, state.photoWidthMm, state.photoHeightMm, state.gapMm, state.copies);
       const printSheetEl = document.getElementById('printSheet');
-      printSheetEl.style.width = `${paper.w}mm`;
-      printSheetEl.style.height = `${paper.h}mm`;
-      printSheetEl.style.padding = `${paper.padding}mm`;
-      printSheetEl.style.gridTemplateColumns = `repeat(${cols}, ${state.photoWidthMm}mm)`;
-      printSheetEl.style.gap = `${state.gapMm}mm`;
-      printSheetEl.innerHTML = '';
-
+      printSheetEl.style.width = `${paper.w}mm`; printSheetEl.style.height = `${paper.h}mm`; printSheetEl.style.padding = `${paper.padding}mm`;
+      printSheetEl.style.gridTemplateColumns = `repeat(${cols}, ${state.photoWidthMm}mm)`; printSheetEl.style.gap = `${state.gapMm}mm`; printSheetEl.innerHTML = '';
       for (let i = 0; i < state.copies; i++) {
-        const box = document.createElement('div');
-        box.className = 'print-photo-item';
-        box.style.width = `${state.photoWidthMm}mm`;
-        box.style.height = `${state.photoHeightMm}mm`;
+        const box = document.createElement('div'); box.className = 'print-photo-item'; box.style.width = `${state.photoWidthMm}mm`; box.style.height = `${state.photoHeightMm}mm`;
         if (state.showCutLines) box.style.border = '0.25mm dashed #94a3b8';
-        const img = document.createElement('img');
-        img.src = dataUrl;
-        box.appendChild(img);
-        printSheetEl.appendChild(box);
+        const img = document.createElement('img'); img.src = dataUrl; box.appendChild(img); printSheetEl.appendChild(box);
       }
       setTimeout(() => window.print(), 150);
     }
 
     function downloadSheet300DPI() {
-      const paper = PAPERS[state.paper];
-      const exportCanvas = document.createElement('canvas');
-      exportCanvas.width = Math.round(paper.w * MM_TO_PX_300DPI);
-      exportCanvas.height = Math.round(paper.h * MM_TO_PX_300DPI);
-      const ctx = exportCanvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-
-      const singleW = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
-      const singleH = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
-      const singleCanvas = document.createElement('canvas');
-      singleCanvas.width = singleW; singleCanvas.height = singleH;
+      const paper = PAPERS[state.paper], exportCanvas = document.createElement('canvas');
+      exportCanvas.width = Math.round(paper.w * MM_TO_PX_300DPI); exportCanvas.height = Math.round(paper.h * MM_TO_PX_300DPI);
+      const ctx = exportCanvas.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      const singleW = Math.round(state.photoWidthMm * MM_TO_PX_300DPI), singleH = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
+      const singleCanvas = document.createElement('canvas'); singleCanvas.width = singleW; singleCanvas.height = singleH;
       drawSinglePhoto(singleCanvas.getContext('2d'), singleW, singleH);
-
       const { cols } = calculateGridLayout(paper.w, paper.h, paper.padding, state.photoWidthMm, state.photoHeightMm, state.gapMm, state.copies);
-      const totalGridW = cols * state.photoWidthMm + (cols - 1) * state.gapMm;
-      const startX = Math.max(paper.padding, (paper.w - totalGridW) / 2);
-
+      const totalGridW = cols * state.photoWidthMm + (cols - 1) * state.gapMm, startX = Math.max(paper.padding, (paper.w - totalGridW) / 2);
       for (let i = 0; i < state.copies; i++) {
         const col = i % cols, row = Math.floor(i / cols);
-        const x = Math.round((startX + col * (state.photoWidthMm + state.gapMm)) * MM_TO_PX_300DPI);
-        const y = Math.round((paper.padding + row * (state.photoHeightMm + state.gapMm)) * MM_TO_PX_300DPI);
+        const x = Math.round((startX + col * (state.photoWidthMm + state.gapMm)) * MM_TO_PX_300DPI), y = Math.round((paper.padding + row * (state.photoHeightMm + state.gapMm)) * MM_TO_PX_300DPI);
         ctx.drawImage(singleCanvas, x, y, singleW, singleH);
-        if (state.showCutLines) {
-          ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.setLineDash([12, 8]);
-          ctx.strokeRect(x, y, singleW, singleH); ctx.restore();
-        }
+        if (state.showCutLines) { ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.setLineDash([12, 8]); ctx.strokeRect(x, y, singleW, singleH); ctx.restore(); }
       }
       triggerDownload(exportCanvas.toDataURL('image/png', 1.0), `Helaian-Pasport-${state.paper}-${state.photoWidthMm}x${state.photoHeightMm}mm-300DPI.png`);
       showToast('Helaian 300 DPI berjaya dimuat turun.');
     }
 
     function downloadSinglePhoto() {
-      const singleCanvas = document.createElement('canvas');
-      singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI);
-      singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
+      const singleCanvas = document.createElement('canvas'); singleCanvas.width = Math.round(state.photoWidthMm * MM_TO_PX_300DPI); singleCanvas.height = Math.round(state.photoHeightMm * MM_TO_PX_300DPI);
       drawSinglePhoto(singleCanvas.getContext('2d'), singleCanvas.width, singleCanvas.height);
       triggerDownload(singleCanvas.toDataURL('image/png', 1.0), `Foto-Pasport-${state.photoWidthMm}x${state.photoHeightMm}mm.png`);
       showToast('1 keping foto pasport berjaya dimuat turun.');
     }
 
-    function triggerDownload(dataUrl, filename) {
-      const a = document.createElement('a');
-      a.href = dataUrl; a.download = filename;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    }
+    function triggerDownload(dataUrl, filename) { const a = document.createElement('a'); a.href = dataUrl; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
 
     let isDragging = false, dragStartX = 0, dragStartY = 0, startPosX = 0, startPosY = 0;
     function startDrag(cx, cy) { if (!state.image) return; isDragging = true; dragStartX = cx; dragStartY = cy; startPosX = state.posX; startPosY = state.posY; }
-    function moveDrag(cx, cy) {
-      if (!isDragging) return;
-      state.posX = Math.max(-200, Math.min(200, Math.round(startPosX + (cx - dragStartX) * 1.2)));
-      state.posY = Math.max(-200, Math.min(200, Math.round(startPosY + (cy - dragStartY) * 1.2)));
-      syncControlsToState(); renderAll();
-    }
+    function moveDrag(cx, cy) { if (!isDragging) return; state.posX = Math.max(-200, Math.min(200, Math.round(startPosX + (cx - dragStartX) * 1.2))); state.posY = Math.max(-200, Math.min(200, Math.round(startPosY + (cy - dragStartY) * 1.2))); syncControlsToState(); renderAll(); }
     function endDrag() { isDragging = false; }
 
     canvasFrame.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
@@ -780,13 +630,7 @@
       customBgColor.value = state.bgColor;
     }
 
-    function bindRange(id, key, fmt) {
-      document.getElementById(id).addEventListener('input', (e) => {
-        state[key] = parseFloat(e.target.value);
-        document.getElementById(id.replace('Range', 'Val')).textContent = fmt(state[key]);
-        renderAll();
-      });
-    }
+    function bindRange(id, key, fmt) { document.getElementById(id).addEventListener('input', (e) => { state[key] = parseFloat(e.target.value); document.getElementById(id.replace('Range', 'Val')).textContent = fmt(state[key]); renderAll(); }); }
     bindRange('zoomRange', 'zoom', v => `${Math.round(v * 100)}%`);
     bindRange('rotateRange', 'rotate', v => `${v}°`);
     bindRange('posXRange', 'posX', v => `${v}`);
@@ -798,27 +642,13 @@
     function rotate90() { state.rotate = ((state.rotate + 90 + 180) % 360) - 180; syncControlsToState(); renderAll(); }
     function setBgColor(hex) { state.bgColor = hex; customBgColor.value = hex; renderAll(); }
     customBgColor.addEventListener('input', (e) => { state.bgColor = e.target.value; renderAll(); });
-
-    function resetAdjustments() {
-      state.zoom = 1; state.posX = 0; state.posY = 0; state.rotate = 0;
-      state.brightness = 100; state.contrast = 100; state.saturation = 100;
-      syncControlsToState(); renderAll(); showToast('Pelarasan ditetapkan semula.');
-    }
-
+    function resetAdjustments() { state.zoom = 1; state.posX = 0; state.posY = 0; state.rotate = 0; state.brightness = 100; state.contrast = 100; state.saturation = 100; syncControlsToState(); renderAll(); showToast('Pelarasan ditetapkan semula.'); }
     toggleGuide.addEventListener('change', (e) => { state.showGuide = e.target.checked; guideOverlay.style.display = state.showGuide ? 'block' : 'none'; });
+
     presetSelect.addEventListener('change', (e) => {
       const val = e.target.value, customBox = document.getElementById('customSizeBox');
-      if (val === 'custom') {
-        customBox.classList.remove('hidden');
-        state.presetName = 'Saiz Tersuai';
-        state.photoWidthMm = Math.max(10, parseFloat(customW.value) || 35);
-        state.photoHeightMm = Math.max(10, parseFloat(customH.value) || 50);
-      } else {
-        customBox.classList.add('hidden');
-        state.presetName = PRESETS[val].name;
-        state.photoWidthMm = PRESETS[val].w;
-        state.photoHeightMm = PRESETS[val].h;
-      }
+      if (val === 'custom') { customBox.classList.remove('hidden'); state.presetName = 'Saiz Tersuai'; state.photoWidthMm = Math.max(10, parseFloat(customW.value) || 35); state.photoHeightMm = Math.max(10, parseFloat(customH.value) || 50); }
+      else { customBox.classList.add('hidden'); state.presetName = PRESETS[val].name; state.photoWidthMm = PRESETS[val].w; state.photoHeightMm = PRESETS[val].h; }
       updateEditorFrameSize(); renderAll();
     });
     customW.addEventListener('input', () => { state.photoWidthMm = Math.max(10, Math.min(150, parseFloat(customW.value) || 35)); updateEditorFrameSize(); renderAll(); });
