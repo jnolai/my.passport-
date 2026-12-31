@@ -162,11 +162,10 @@
     </div>
   </div>
 
-  <!-- Topbar (Template Minimalist Header) -->
+  <!-- Topbar -->
   <header class="bg-[#D8D8D6] border-b border-[#BCBCBA] sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <!-- Minimalist geometric mark inspired by template -->
         <div class="w-9 h-9 bg-[#0B0B0B] text-white flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h10M4 18h16M18 10l2 2-2 2" />
@@ -187,7 +186,6 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Interactive Paper Toggle Switch (like 12h / 24h) -->
         <div class="inline-flex border border-[#0B0B0B]" role="group" aria-label="Pilih Saiz Kertas">
           <button type="button" id="topPaperA4" onclick="setPaperQuick('A4')" class="seg-btn active px-3 py-1.5 text-xs font-bold cursor-pointer">A4</button>
           <button type="button" id="topPaper4R" onclick="setPaperQuick('4R')" class="seg-btn px-3 py-1.5 text-xs font-bold cursor-pointer">4R</button>
@@ -211,7 +209,7 @@
       <!-- LEFT COLUMN -->
       <div class="lg:col-span-7 flex flex-col gap-5">
 
-        <!-- Stacked Typography KPI Bands (inspired by 02 / 30 / 54 readout) -->
+        <!-- Stacked Typography KPI Bands -->
         <div class="bg-[#E2E2E0] border border-[#BCBCBA] divide-y divide-[#BCBCBA]">
           <div class="kpi-band px-5 py-3.5 flex items-end justify-between">
             <div>
@@ -261,6 +259,32 @@
           </div>
 
           <div class="p-5 flex flex-col items-center">
+            <!-- PANDUAN BUANG LATAR BELAKANG (CANVA) -->
+            <div class="w-full mb-4 bg-[#FFFFFF] border border-[#0B0B0B] border-l-4 border-l-[#E87E04] p-3.5 sm:p-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-[#0B0B0B] leading-relaxed">
+                  <div class="font-bold uppercase tracking-[0.12em] text-[#E87E04] mb-1">Panduan Penting Sebelum Muat Naik</div>
+                  <p class="text-[#333331]">
+                    Aplikasi ini <strong>tidak membuang latar belakang secara automatik</strong>. Jika anda ingin menukar <em>Warna Latar Bingkai</em> (Biru / Putih):
+                  </p>
+                  <ol class="list-decimal list-inside mt-1.5 space-y-0.5 text-[#333331]">
+                    <li>Buang latar belakang foto dahulu menggunakan Canva.</li>
+                    <li>Muat turun gambar dalam format <strong>PNG (Latar Lutsinar / Transparent)</strong>.</li>
+                    <li>Muat naik gambar tersebut ke aplikasi ini &amp; pilih warna latar.</li>
+                  </ol>
+                </div>
+                <a href="https://www.canva.com/features/background-remover/?utm_source=removebg&utm_medium=acquisitions&utm_campaign=remove_bg_sunsetting"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0B0B0B] hover:bg-[#E87E04] text-white text-xs font-bold uppercase tracking-wider transition">
+                  <span>Buang BG di Canva</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                    <path stroke-linecap="square" stroke-linejoin="miter" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
             <div id="dropZone" class="w-full max-w-md border-2 border-dashed border-[#888886] p-8 text-center bg-[#D8D8D6] hover:border-[#E87E04] transition cursor-pointer">
               <div class="w-12 h-12 mx-auto bg-[#0B0B0B] text-white flex items-center justify-center mb-3">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -268,7 +292,7 @@
                 </svg>
               </div>
               <div class="text-sm font-bold text-[#0B0B0B]">Letak atau pilih gambar di sini</div>
-              <div class="text-xs text-[#6E6E6C] mt-1">JPG, PNG, WEBP • Diproses terus di pelayar</div>
+              <div class="text-xs text-[#6E6E6C] mt-1">PNG (Tanpa BG), JPG, WEBP • Diproses terus di pelayar</div>
               <button type="button" class="mt-4 px-5 py-2.5 bg-[#0B0B0B] hover:bg-[#E87E04] text-white text-xs font-bold uppercase tracking-wider transition">
                 Pilih Fail
               </button>
