@@ -107,6 +107,11 @@
       background-color: #EFEFED;
     }
 
+    .swatch-btn.is-selected {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
     #printArea { display: none; }
 
     @media print {
@@ -265,12 +270,12 @@
                 <div class="text-xs text-[#0B0B0B] leading-relaxed">
                   <div class="font-bold uppercase tracking-[0.12em] text-[#E87E04] mb-1">Panduan Penting Sebelum Muat Naik</div>
                   <p class="text-[#333331]">
-                    Aplikasi ini <strong>tidak membuang latar belakang secara automatik</strong>. Jika anda ingin menukar <em>Warna Latar Bingkai</em> (Biru / Putih):
+                    Aplikasi ini <strong>tidak membuang latar belakang secara automatik</strong>. Jika anda ingin menukar <em>Warna Latar Bingkai</em> (Biru Malaysia / Putih / Kelabu):
                   </p>
                   <ol class="list-decimal list-inside mt-1.5 space-y-0.5 text-[#333331]">
                     <li>Buang latar belakang foto dahulu menggunakan iLoveIMG.</li>
                     <li>Muat turun gambar dalam format <strong>PNG (Latar Lutsinar / Transparent)</strong>.</li>
-                    <li>Muat naik gambar tersebut ke aplikasi ini &amp; pilih warna latar.</li>
+                    <li>Muat naik gambar tersebut ke aplikasi ini &amp; pilih warna latar mengikut negara.</li>
                   </ol>
                 </div>
                 <a href="https://www.iloveimg.com/remove-background"
@@ -365,13 +370,17 @@
                 <input type="range" id="saturationRange" min="0" max="200" step="1" value="100" class="w-full">
               </div>
               <div>
-                <div class="text-xs font-bold text-[#0B0B0B] mb-1.5">Warna Latar Bingkai</div>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="setBgColor('#007BFF')" title="Biru Pasport" class="w-6 h-6 border border-[#0B0B0B] bg-[#007BFF] hover:scale-110 transition cursor-pointer"></button>
-                  <button type="button" onclick="setBgColor('#FFFFFF')" title="Putih" class="w-6 h-6 border border-[#0B0B0B] bg-white hover:scale-110 transition cursor-pointer"></button>
-                  <button type="button" onclick="setBgColor('#0B0B0B')" title="Hitam" class="w-6 h-6 border border-[#0B0B0B] bg-[#0B0B0B] hover:scale-110 transition cursor-pointer"></button>
-                  <button type="button" onclick="setBgColor('#E87E04')" title="Jingga" class="w-6 h-6 border border-[#0B0B0B] bg-[#E87E04] hover:scale-110 transition cursor-pointer"></button>
-                  <input type="color" id="customBgColor" value="#007BFF" class="w-6 h-6 cursor-pointer border border-[#0B0B0B] p-0 bg-transparent">
+                <div class="flex items-center justify-between text-xs font-bold text-[#0B0B0B] mb-1.5">
+                  <span>Warna Latar Bingkai</span>
+                  <span id="bgColorLabel" class="text-[11px] font-semibold text-[#6E6E6C]">MY Biru</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" data-bg="#1D63B8" data-bg-label="MY Biru" onclick="setBgColor('#1D63B8', 'MY Biru')" title="Biru Rasmi Malaysia (Pasport / MyKad / Lesen)" class="swatch-btn is-selected w-6 h-6 border border-[#0B0B0B] bg-[#1D63B8] hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" data-bg="#FFFFFF" data-bg-label="Putih Global" onclick="setBgColor('#FFFFFF', 'Putih Global')" title="Putih (US / UK / Schengen / SG / Global)" class="swatch-btn w-6 h-6 border border-[#0B0B0B] bg-white hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" data-bg="#E5E7EB" data-bg-label="Kelabu Cerah" onclick="setBgColor('#E5E7EB', 'Kelabu Cerah')" title="Kelabu Cerah (Jerman / Jepun / Dokumen tertentu)" class="swatch-btn w-6 h-6 border border-[#0B0B0B] bg-[#E5E7EB] hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" data-bg="#DCEBFA" data-bg-label="Biru Muda" onclick="setBgColor('#DCEBFA', 'Biru Muda')" title="Biru Muda / Pucat (Visa & Sesetengah Negara)" class="swatch-btn w-6 h-6 border border-[#0B0B0B] bg-[#DCEBFA] hover:scale-110 transition cursor-pointer"></button>
+                  <button type="button" data-bg="#D92B2B" data-bg-label="Merah" onclick="setBgColor('#D92B2B', 'Merah')" title="Merah (Format Khas / Negara Tertentu)" class="swatch-btn w-6 h-6 border border-[#0B0B0B] bg-[#D92B2B] hover:scale-110 transition cursor-pointer"></button>
+                  <input type="color" id="customBgColor" value="#1D63B8" title="Warna Latar Tersuai" class="w-6 h-6 cursor-pointer border border-[#0B0B0B] p-0 bg-transparent">
                 </div>
               </div>
             </div>
@@ -393,10 +402,11 @@
             <div>
               <label for="presetSelect" class="block text-[11px] uppercase tracking-wider font-semibold text-neutral-400 mb-1">Preset Rasmi</label>
               <select id="presetSelect" class="w-full bg-white text-[#0B0B0B] px-3 py-2 text-sm font-bold outline-none border border-white focus:border-[#E87E04]">
-                <option value="my-passport" selected>Malaysia Pasport / IC / Lesen (35 × 50 mm)</option>
-                <option value="my-visa">Malaysia Visa (35 × 50 mm)</option>
-                <option value="us-visa">US Visa / Pasport (51 × 51 mm)</option>
-                <option value="sg-uk">Singapura / Schengen / UK (35 × 45 mm)</option>
+                <option value="my-passport" selected>Malaysia Pasport / IC / Lesen (35 × 50 mm • Biru)</option>
+                <option value="my-visa">Malaysia Visa (35 × 50 mm • Putih)</option>
+                <option value="us-visa">US Visa / Pasport (51 × 51 mm • Putih)</option>
+                <option value="sg-uk">Singapura / Schengen / UK (35 × 45 mm • Putih)</option>
+                <option value="jp-de">Jepun / Jerman (35 × 45 mm • Kelabu Cerah)</option>
                 <option value="custom">Saiz Tersuai (mm)</option>
               </select>
             </div>
@@ -574,14 +584,16 @@
     const state = {
       image: null, photoWidthMm: 35, photoHeightMm: 50, presetName: 'Malaysia Pasport',
       paper: 'A4', copies: 4, gapMm: 6, showCutLines: true, showGuide: true,
-      zoom: 1, posX: 0, posY: 0, rotate: 0, brightness: 100, contrast: 100, saturation: 100, bgColor: '#007BFF'
+      zoom: 1, posX: 0, posY: 0, rotate: 0, brightness: 100, contrast: 100, saturation: 100,
+      bgColor: '#1D63B8', bgLabel: 'MY Biru'
     };
 
     const PRESETS = {
-      'my-passport': { w: 35, h: 50, name: 'Malaysia Pasport' },
-      'my-visa': { w: 35, h: 50, name: 'Malaysia Visa' },
-      'us-visa': { w: 51, h: 51, name: 'US Visa / Pasport' },
-      'sg-uk': { w: 35, h: 45, name: 'Singapura / UK / Schengen' }
+      'my-passport': { w: 35, h: 50, name: 'Malaysia Pasport', bg: '#1D63B8', bgLabel: 'MY Biru' },
+      'my-visa': { w: 35, h: 50, name: 'Malaysia Visa', bg: '#FFFFFF', bgLabel: 'Putih Global' },
+      'us-visa': { w: 51, h: 51, name: 'US Visa / Pasport', bg: '#FFFFFF', bgLabel: 'Putih Global' },
+      'sg-uk': { w: 35, h: 45, name: 'Singapura / UK / Schengen', bg: '#FFFFFF', bgLabel: 'Putih Global' },
+      'jp-de': { w: 35, h: 45, name: 'Jepun / Jerman', bg: '#E5E7EB', bgLabel: 'Kelabu Cerah' }
     };
 
     const PAPERS = { 'A4': { w: 210, h: 297, padding: 14 }, '4R': { w: 102, h: 152, padding: 6 } };
@@ -635,6 +647,14 @@
         btn.classList.toggle('bg-[#E87E04]', active);
         btn.classList.toggle('bg-[#1B1B1B]', !active);
       });
+    }
+
+    function syncBgSwatchUI() {
+      const normalized = (state.bgColor || '').toUpperCase();
+      document.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.classList.toggle('is-selected', (btn.dataset.bg || '').toUpperCase() === normalized);
+      });
+      document.getElementById('bgColorLabel').textContent = state.bgLabel || normalized;
     }
 
     function openDonateModal(action) {
@@ -794,6 +814,7 @@
       contrastRange.value = state.contrast; contrastVal.textContent = `${state.contrast}%`;
       saturationRange.value = state.saturation; saturationVal.textContent = `${state.saturation}%`;
       customBgColor.value = state.bgColor;
+      syncBgSwatchUI();
     }
 
     function bindRange(id, key, fmt) { document.getElementById(id).addEventListener('input', (e) => { state[key] = parseFloat(e.target.value); document.getElementById(id.replace('Range', 'Val')).textContent = fmt(state[key]); renderAll(); }); }
@@ -806,15 +827,37 @@
     bindRange('saturationRange', 'saturation', v => `${v}%`);
 
     function rotate90() { state.rotate = ((state.rotate + 90 + 180) % 360) - 180; syncControlsToState(); renderAll(); }
-    function setBgColor(hex) { state.bgColor = hex; customBgColor.value = hex; renderAll(); }
-    customBgColor.addEventListener('input', (e) => { state.bgColor = e.target.value; renderAll(); });
+    function setBgColor(hex, label) {
+      state.bgColor = hex;
+      state.bgLabel = label || hex.toUpperCase();
+      customBgColor.value = hex;
+      syncBgSwatchUI();
+      renderAll();
+    }
+    customBgColor.addEventListener('input', (e) => { setBgColor(e.target.value, e.target.value.toUpperCase()); });
     function resetAdjustments() { state.zoom = 1; state.posX = 0; state.posY = 0; state.rotate = 0; state.brightness = 100; state.contrast = 100; state.saturation = 100; syncControlsToState(); renderAll(); showToast('Pelarasan ditetapkan semula.'); }
     toggleGuide.addEventListener('change', (e) => { state.showGuide = e.target.checked; guideOverlay.style.display = state.showGuide ? 'block' : 'none'; });
 
     presetSelect.addEventListener('change', (e) => {
       const val = e.target.value, customBox = document.getElementById('customSizeBox');
-      if (val === 'custom') { customBox.classList.remove('hidden'); state.presetName = 'Saiz Tersuai'; state.photoWidthMm = Math.max(10, parseFloat(customW.value) || 35); state.photoHeightMm = Math.max(10, parseFloat(customH.value) || 50); }
-      else { customBox.classList.add('hidden'); state.presetName = PRESETS[val].name; state.photoWidthMm = PRESETS[val].w; state.photoHeightMm = PRESETS[val].h; }
+      if (val === 'custom') {
+        customBox.classList.remove('hidden');
+        state.presetName = 'Saiz Tersuai';
+        state.photoWidthMm = Math.max(10, parseFloat(customW.value) || 35);
+        state.photoHeightMm = Math.max(10, parseFloat(customH.value) || 50);
+      } else {
+        customBox.classList.add('hidden');
+        const p = PRESETS[val];
+        state.presetName = p.name;
+        state.photoWidthMm = p.w;
+        state.photoHeightMm = p.h;
+        if (p.bg) {
+          state.bgColor = p.bg;
+          state.bgLabel = p.bgLabel;
+          customBgColor.value = p.bg;
+          syncBgSwatchUI();
+        }
+      }
       updateEditorFrameSize(); renderAll();
     });
     customW.addEventListener('input', () => { state.photoWidthMm = Math.max(10, Math.min(150, parseFloat(customW.value) || 35)); updateEditorFrameSize(); renderAll(); });
@@ -824,7 +867,7 @@
     gapInput.addEventListener('input', () => { state.gapMm = Math.max(0, Math.min(20, parseFloat(gapInput.value) || 0)); renderSheetPreview(); });
     toggleCutLines.addEventListener('change', () => { state.showCutLines = toggleCutLines.checked; renderSheetPreview(); });
 
-    window.addEventListener('DOMContentLoaded', () => { updateEditorFrameSize(); syncQuickControls(); renderSheetPreview(); });
+    window.addEventListener('DOMContentLoaded', () => { updateEditorFrameSize(); syncQuickControls(); syncBgSwatchUI(); renderSheetPreview(); });
   </script>
 </body>
 </html>
