@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-grey: #D8D8D6;
@@ -37,6 +37,12 @@
         border-left-width: 4px;
         border-right-width: 4px;
       }
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 1.9;
     }
 
     .display-num {
@@ -509,8 +515,8 @@
 
   <!-- MODAL SOKONGAN & QR DERMA -->
   <div id="donateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0B0B]/75 backdrop-blur-xs p-4 no-print">
-    <div class="bg-[#E2E2E0] max-w-md w-full overflow-hidden border-2 border-[#0B0B0B] shadow-2xl">
-      <div class="bg-[#0B0B0B] px-6 py-4 text-white flex items-center justify-between border-b-2 border-[#E87E04]">
+    <div class="bg-[#E2E2E0] max-w-md w-full max-h-[92vh] overflow-y-auto border-2 border-[#0B0B0B] shadow-2xl">
+      <div class="bg-[#0B0B0B] px-6 py-4 text-white flex items-center justify-between border-b-2 border-[#E87E04] sticky top-0 z-10">
         <div>
           <div class="text-[10px] uppercase tracking-[0.2em] text-[#E87E04] font-bold">Sokongan Pembangun</div>
           <h3 class="text-base font-bold">Terima Kasih Menggunakan Alat Ini</h3>
@@ -524,10 +530,29 @@
         <p class="text-sm text-[#0B0B0B] leading-relaxed mb-3">Alat ini <strong class="uppercase font-extrabold">PERCUMA</strong> untuk anda. Jika ia membantu menjimatkan masa dan kos kedai gambar, sumbangan ikhlas anda amat dihargai.</p>
         <p class="text-xs text-[#6E6E6C] italic mb-4">“Setiap sumbangan — walau sekecil secawan kopi — jadi pembakar semangat untuk saya membina lebih banyak aplikasi berguna pada masa depan.”</p>
 
-        <div class="bg-white border border-[#0B0B0B] p-4 inline-flex flex-col items-center mb-5">
+        <div class="bg-white border border-[#0B0B0B] p-4 inline-flex flex-col items-center mb-4">
           <img id="qrImage" src="./QR.jpeg?v=1" alt="QR Derma DuitNow" onerror="this.onerror=null; this.src='https://via.placeholder.com/180x180.png?text=QR+Tidak+Dijumpai';" class="w-44 h-44 object-contain bg-white p-1 border border-[#BCBCBA]">
           <span class="mt-2.5 text-xs font-bold text-[#0B0B0B]">Imbas DuitNow</span>
           <span class="text-[11px] text-[#6E6E6C]">Sokongan Pembangunan @JnolAi</span>
+        </div>
+
+        <!-- DOA (DARI IMEJ 1) SEBELUM BEBUTANG -->
+        <div class="bg-white border border-[#0B0B0B] border-l-4 border-l-[#E87E04] p-3.5 mb-5 text-center space-y-2">
+          <div class="font-arabic text-xl sm:text-2xl font-bold text-[#0B0B0B]">
+            اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ
+          </div>
+          <div class="border-t border-dashed border-[#BCBCBA] pt-2">
+            <div class="text-[10px] uppercase tracking-[0.16em] font-bold text-[#E87E04]">Lafaz Rumi:</div>
+            <div class="text-xs italic text-[#0B0B0B] mt-0.5">
+              Allahumma aktsir maalahu wa waladahu wa baarik lahu fiimaa a'thaitah.
+            </div>
+          </div>
+          <div class="border-t border-dashed border-[#BCBCBA] pt-2">
+            <div class="text-[10px] uppercase tracking-[0.16em] font-bold text-[#0B0B0B]">Maksudnya:</div>
+            <div class="text-xs italic text-[#4A4A48] leading-relaxed mt-0.5">
+              “Ya Allah, banyakkanlah hartanya dan anak-anaknya, serta berkatilah apa yang telah Engkau berikan kepadanya.”
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-col gap-2">
